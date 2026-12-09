@@ -9,7 +9,7 @@
   "defaultBranchNote": "Set siteUrl to the real public address, then run node build.mjs again, before you rely on canonical links.",
   "sharedBoard": {
     "_note": "Paste the Supabase Project URL and the publishable key (sb_publishable_...) or legacy anon key here, then run node build.mjs. Never paste a secret or service_role key. Leave both empty to keep every board on the visitor's own device.",
-    "supabaseUrl": "",
-    "supabasePublishableKey": ""
+    "supabaseUrl": "https://raskjzkvlbqrllznovyf.supabase.co",
+    "supabasePublishableKey": "sb_publishable_nqW-enTwMp54K_oYYM2syg_cVoNPlbJ"
   }
 }
