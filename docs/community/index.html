@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community | Autism Mafia</title>
+<meta name="description" content="The Autism Mafia community table. Read orientation posts, and write notes that stay on your device until a family publishes them. Children&#39;s privacy comes first.">
+<link rel="canonical" href="https://xustevexu.github.io/autism-mafia/community/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#4E1520">
+<meta property="og:site_name" content="Autism Mafia">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Community | Autism Mafia">
+<meta property="og:description" content="The Autism Mafia community table. Read orientation posts, and write notes that stay on your device until a family publishes them. Children&#39;s privacy comes first.">
+<meta property="og:url" content="https://xustevexu.github.io/autism-mafia/community/">
+<meta property="og:image" content="https://xustevexu.github.io/autism-mafia/assets/og.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Community | Autism Mafia">
+<meta name="twitter:description" content="The Autism Mafia community table. Read orientation posts, and write notes that stay on your device until a family publishes them. Children&#39;s privacy comes first.">
+<meta name="twitter:image" content="https://xustevexu.github.io/autism-mafia/assets/og.png">
+<link rel="icon" href="/autism-mafia/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/autism-mafia/css/styles.css">
+<noscript><style>@media (max-width:860px){.nav-toggle{display:none}.site-nav{display:block}}</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://xustevexu.github.io/autism-mafia/community/#webpage","url":"https://xustevexu.github.io/autism-mafia/community/","name":"Community","description":"The Autism Mafia community table. Read orientation posts, and write notes that stay on your device until a family publishes them. Children's privacy comes first.","isPartOf":{"@id":"https://xustevexu.github.io/autism-mafia/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xustevexu.github.io/autism-mafia/"},{"@type":"ListItem","position":2,"name":"Community","item":"https://xustevexu.github.io/autism-mafia/community/"}]}]}</script>
+</head>
+<body data-community="/autism-mafia/data/community.json" data-contact-email="">
+<a class="skip" href="#main">Skip to content</a>
+<div class="crisis-bar"><p>If you or someone with you is in crisis, call or text <a href="https://988lifeline.org/">988</a>. If danger is immediate, call 911. This site cannot send help.</p></div>
+<header class="site-header">
+<a class="brand" href="/autism-mafia/">
+<img src="/autism-mafia/assets/mark.svg" width="48" height="48" alt="">
+<span><span class="brand-name">Autism Mafia</span><span class="brand-tag">We help our own.</span></span>
+</a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav id="site-nav" class="site-nav" aria-label="Primary"><ul><li><a href="/autism-mafia/community/" aria-current="page">Community</a></li><li><a href="/autism-mafia/jobs/">Jobs</a></li><li><a href="/autism-mafia/directory/">Businesses</a></li><li><a href="/autism-mafia/resources/">State guides</a></li><li><a href="/autism-mafia/newcomer/">New here</a></li><li><a href="/autism-mafia/library/">Library</a></li><li><a href="/autism-mafia/tools/">Tools</a></li><li><a href="/autism-mafia/search/">Search</a></li></ul></nav>
+</header>
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/autism-mafia/">Home</a></li><li aria-current="page">Community</li></ol></nav>
+<main id="main">
+<div class="wrap page-intro"><p class="kicker">The Table</p><h1>Community</h1>
+<p class="lede">A place to ask for a script, a ride, a job lead, or the name of the office that answers the phone. Not a place to publish a child.</p>
+<aside class="limit-box"><p><strong>How posting works.</strong> Posts you write are saved in this browser only (localStorage). Another phone, another computer, or a cleared browser will not see them. The welcome notes below are shared with everyone because they are part of the site.</p>
+<p>To share a post with other families for real, export the JSON file and send it to the person who keeps the site. They can add it to <code>docs/data/community.json</code> and publish the site again. Until that happens, treat every new post as private to this device. Read the <a href="/autism-mafia/community/guidelines/">guidelines</a> before you write.</p></aside>
+<p class="no-print"><button class="secondary" type="button" id="export-posts">Export posts from this device</button></p>
+<p class="no-print"><label for="import-posts">Import a community JSON file onto this device</label><input id="import-posts" type="file" accept="application/json,.json"></p>
+<form id="post-form" class="form-card no-print">
+<h2>Write a post</h2>
+<div class="form-row">
+<div class="field"><label for="post-nickname">Nickname</label><input id="post-nickname" name="nickname" maxlength="40" autocomplete="off" required></div>
+<div class="field"><label for="post-category">Topic</label><select id="post-category" name="category">
+<option value="practical">Practical help</option>
+<option value="school">School</option>
+<option value="siblings">Siblings</option>
+<option value="adults">Adult life</option>
+<option value="wins">A win</option>
+<option value="privacy">Privacy</option>
+<option value="start-here">Start here</option>
+</select></div>
+</div>
+<div class="field"><label for="post-title">Title</label><input id="post-title" maxlength="120" required></div>
+<div class="field"><label for="post-body">Post</label><textarea id="post-body" maxlength="2000" required></textarea><p class="counter" id="post-counter">0 / 2000</p></div>
+<label class="check"><input id="post-privacy" type="checkbox" required><span>I will not include a child's full name, photo, school, address, medical records, or government ID numbers.</span></label>
+<p id="post-errors" class="errors" role="alert"></p>
+<button class="primary" type="submit">Save post on this device</button>
+</form>
+<div class="filters no-print">
+<div class="field-grow"><label for="post-search">Search posts</label><input id="post-search" type="search"></div>
+<div class="field"><label for="post-filter">Topic</label><select id="post-filter">
+<option value="all">All topics</option>
+<option value="start-here">Start here</option>
+<option value="practical">Practical help</option>
+<option value="school">School</option>
+<option value="siblings">Siblings</option>
+<option value="adults">Adult life</option>
+<option value="wins">A win</option>
+<option value="privacy">Privacy</option>
+</select></div>
+</div>
+<p id="post-count" class="fine"></p>
+<div id="post-list"><article class="post"><p class="meta"><span class="badge badge-shared">From the site</span> Autism Mafia</p><h3>Pull up a chair</h3><p>This table is for families, autistic people, siblings, and the friends who stay. You do not need a membership card. You do need to keep other people&#39;s children off display.</p><p>Use a nickname for yourself. Skip full names of kids, skip school names, skip photos, skip medical record numbers. Ask for the practical thing you need: a script for a phone call, a ride to an ARD meeting, a job lead, a business to try.</p><p>Posts you write on this device stay on this device until you export them and someone adds them to the shared family list. Read how that works above the form. If you are in crisis, do not wait on a comment. Call or text 988.</p></article><article class="post"><p class="meta"><span class="badge badge-shared">From the site</span> Autism Mafia</p><h3>How to introduce your family without putting a child on display</h3><p>A good introduction sounds like this: &quot;We&#39;re in Texas. Our son is 8, nonspeaking, and we just got on an interest list. I need the name of the office that confirms the list date.&quot;</p><p>That is enough. People here can help from that.</p><p>Skip: full name, date of birth, school, therapist&#39;s full name, diagnosis paperwork, photos, and your home address. The internet keeps things. A waiver office does not need your story to be public in order for you to get on a list.</p><p>If a post makes you worry about a child&#39;s privacy, use Hide on this device, and do not copy it into an export you send to the site keeper.</p></article><article class="post"><p class="meta"><span class="badge badge-shared">From the site</span> Autism Mafia</p><h3>Jobs and family businesses, the honest version</h3><p>The job board and the business roll on this site start empty on purpose. We will not invent employers or pretend a shop is owned by an autism family.</p><p>If you post an opening, make it a real job. Say the city and state, the hours, and how to reply. Do not charge a fee to apply. Do not ask for a Social Security number, a photo of a child, or money. Street addresses of family homes do not belong here.</p><p>A listing you save is on this browser until you export it. If the person who keeps the site adds your listing to the shared files, then every visitor can see exactly the words you wrote. Read them twice with that in mind.</p></article><article class="post"><p class="meta"><span class="badge badge-shared">From the site</span> Autism Mafia</p><h3>This board is not a crisis service</h3><p>If you are thinking about suicide, or someone might be hurt tonight, call or text 988 in the United States. If the danger is immediate, call 911. Tell them what will help the autistic person stay safer: quiet, no sudden touch, a familiar person.</p><p>Come back to the table for the long work. The long work is rides, paperwork, jobs, respite, and someone who answers. It is not a substitute for emergency care.</p><p>The crisis page on this site collects those links in one place.</p></article></div>
+<noscript><p>Reading the welcome posts works without JavaScript. Writing, replies, search, and saving need JavaScript. Nothing you type is sent to a server.</p></noscript>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<section><h2>The family</h2><ul>
+<li><a href="/autism-mafia/community/">Community</a></li>
+<li><a href="/autism-mafia/community/guidelines/">Guidelines</a></li>
+<li><a href="/autism-mafia/jobs/">Jobs</a></li>
+<li><a href="/autism-mafia/directory/">Businesses</a></li>
+<li><a href="/autism-mafia/about/">About</a></li>
+</ul></section>
+<section><h2>Learn</h2><ul>
+<li><a href="/autism-mafia/newcomer/">New here</a></li>
+<li><a href="/autism-mafia/library/">Library</a></li>
+<li><a href="/autism-mafia/glossary/">Glossary</a></li>
+<li><a href="/autism-mafia/resources/">State guides</a></li>
+<li><a href="/autism-mafia/resources/texas/">Texas briefing</a></li>
+</ul></section>
+<section><h2>Tools</h2><ul>
+<li><a href="/autism-mafia/checklists/">Checklists</a></li>
+<li><a href="/autism-mafia/tools/emergency-card/">Emergency card</a></li>
+<li><a href="/autism-mafia/sensory/">Sensory life</a></li>
+<li><a href="/autism-mafia/siblings/">Siblings</a></li>
+<li><a href="/autism-mafia/transition/">Turning 18</a></li>
+<li><a href="/autism-mafia/finances/">Money and benefits</a></li>
+</ul></section>
+<section><h2>Care</h2><ul>
+<li><a href="/autism-mafia/crisis/">Crisis help</a></li>
+<li><a href="/autism-mafia/contact/">Contact</a></li>
+<li><a href="/autism-mafia/privacy/">Privacy</a></li>
+<li><a href="/autism-mafia/search/">Search</a></li>
+</ul></section>
+</div>
+<div class="wrap legal">
+<p>Autism Mafia shares general information and neighbor-to-neighbor support. It is not medical, legal, educational, or financial advice, and it is not a crisis service. Dedicated to Luke.</p>
+<p>© 2026 Autism Mafia. Built for families like Stephen Babcock's.</p>
+</div>
+</footer>
+<script src="/autism-mafia/js/main.js" defer></script><script src="/autism-mafia/js/community.js" defer></script>
+</body>
+</html>

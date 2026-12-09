@@ -1,0 +1,10 @@
+{
+  "siteUrl": "https://xustevexu.github.io/autism-mafia",
+  "siteName": "Autism Mafia",
+  "tagline": "We help our own.",
+  "contactEmail": "",
+  "locale": "en_US",
+  "founder": "Stephen Babcock",
+  "contentDate": "2026-12-09",
+  "defaultBranchNote": "Set siteUrl to the real public address, then run node build.mjs again, before you rely on canonical links."
+}

@@ -1,0 +1,4 @@
+node_modules/
+.lighthouse/
+*.log
+docs/assets/og-card.html
