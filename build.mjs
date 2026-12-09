@@ -1120,7 +1120,7 @@ function guard() {
         if (text.includes("\u2014") || text.includes("\u2013")) bad.push("dash " + full);
         if (/lorem ipsum/i.test(text)) bad.push("lorem " + full);
         if (new RegExp(["Austin","Rare","Coins"].join(" "), "i").test(text)) bad.push("forbidden name " + full);
-        if (new RegExp("\\b" + ["AR","CB"].join("") + "\\b").test(text)) bad.push("ARCB " + full);
+        if (new RegExp("\\b" + ["AR","CB"].join("") + "\\b").test(text)) bad.push("forbidden acronym " + full);
         if ((text.match(/<h1[\s>]/g) || []).length !== 1) bad.push("h1 count " + full);
         if (!text.includes('id="main"')) bad.push("main " + full);
       }
