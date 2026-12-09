@@ -2,10 +2,12 @@
   <circle cx="140" cy="140" r="136" fill="#4E1520"/>
   <circle cx="140" cy="140" r="122" fill="none" stroke="#E4C98A" stroke-width="3"/>
   <circle cx="140" cy="140" r="112" fill="none" stroke="#E4C98A" stroke-width="1"/>
-  <circle cx="96" cy="104" r="7" fill="#F6E7C1"/>
-  <circle cx="140" cy="92" r="7" fill="#F6E7C1"/>
-  <circle cx="184" cy="104" r="7" fill="#F6E7C1"/>
-  <rect x="86" y="118" width="108" height="8" rx="3" fill="#E4C98A"/>
+  <circle cx="96" cy="98" r="7" fill="#F6E7C1"/>
+  <circle cx="140" cy="86" r="7" fill="#F6E7C1"/>
+  <circle cx="184" cy="98" r="7" fill="#F6E7C1"/>
+  <rect x="86" y="112" width="108" height="8" rx="3" fill="#E4C98A"/>
+  <rect x="98" y="120" width="6" height="12" fill="#E4C98A"/>
+  <rect x="176" y="120" width="6" height="12" fill="#E4C98A"/>
   <text x="140" y="186" text-anchor="middle" fill="#F7F1E7" font-family="Georgia, Palatino, serif" font-size="64" font-weight="700">AM</text>
   <text x="140" y="214" text-anchor="middle" fill="#F6E7C1" font-family="Georgia, Palatino, serif" font-size="13" letter-spacing="2.5">WE HELP OUR OWN</text>
 </svg>
