@@ -354,7 +354,7 @@ function homePage() {
 <p class="lede">Autism Mafia is the table Stephen Babcock wanted for parents, autistic people, siblings, and the friends who stay. Jobs, family businesses, a guide for every state, and a place to talk. Loyalty, without the secrecy.</p>
 <div class="hero-actions"><a class="button" href="${esc(pageHref("community"))}">Pull up a chair</a><a class="button button-ghost" href="${esc(pageHref("newcomer"))}">I'm new here</a></div>
 </div>
-<div class="hero-seal"><img src="${esc(asset("assets/seal.svg"))}" width="280" height="280" alt="Autism Mafia seal. The mark says we help our own."></div>
+<div class="hero-seal"><img src="${esc(asset("assets/seal.svg") + "?v=2")}" width="280" height="280" alt="Autism Mafia seal. The mark says we help our own."></div>
 </div>
 <div class="wrap">
 <h2>What the family keeps</h2>
