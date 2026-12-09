@@ -214,6 +214,7 @@ function layout({ pagePath, title, description, main, crumbs, scripts = [], grap
 <meta name="twitter:title" content="${esc(fullTitle)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${esc(siteUrl + "/assets/og.png")}">
+<meta name="google-site-verification" content="ZUcVCPpRNdnIAe-2pWMegKh3qIZPLm4o3NBYJUGFMu4">
 <link rel="icon" href="${esc(asset("assets/favicon.svg"))}" type="image/svg+xml">
 <link rel="stylesheet" href="${esc(asset("css/styles.css"))}">
 <noscript><style>@media (max-width:860px){.nav-toggle{display:none}.site-nav{display:block}}</style></noscript>
