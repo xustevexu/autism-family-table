@@ -13,6 +13,35 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const config = JSON.parse(fs.readFileSync(path.join(root, "site.config.json"), "utf8"));
 const OUT = path.join(root, "docs");
 const siteUrl = config.siteUrl.replace(/\/$/, "");
+const board = config.sharedBoard || {};
+const backendUrl = String(process.env.AM_SUPABASE_URL ?? board.supabaseUrl ?? "").trim().replace(/\/+$/, "");
+const backendKey = String(process.env.AM_SUPABASE_KEY ?? board.supabasePublishableKey ?? "").trim();
+checkPublicKey(backendKey);
+const SHARED = Boolean(backendUrl && backendKey);
+
+/** Refuse to build if the key could bypass row level security. */
+function checkPublicKey(key) {
+  if (!key) return;
+  if (/^sb_secret_/.test(key)) fail("sharedBoard.supabasePublishableKey is a secret key. Use the publishable key.");
+  if (/^eyJ/.test(key)) {
+    let role = "";
+    try {
+      role = JSON.parse(Buffer.from(key.split(".")[1], "base64url").toString("utf8")).role;
+    } catch (err) {
+      fail("sharedBoard.supabasePublishableKey is not a readable key.");
+    }
+    if (role !== "anon") fail(`sharedBoard.supabasePublishableKey has role "${role}". Only the anon or publishable key may go in the website.`);
+  } else if (!/^sb_publishable_/.test(key)) {
+    fail("sharedBoard.supabasePublishableKey must start with sb_publishable_ (or be the legacy anon key).");
+  }
+  if (backendUrl && !/^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(backendUrl) && !/^http:\/\/127\.0\.0\.1:\d+$/.test(backendUrl)) {
+    fail("sharedBoard.supabaseUrl should look like https://your-project.supabase.co");
+  }
+}
+function fail(message) {
+  console.error(message);
+  process.exit(1);
+}
 const searchPages = [];
 
 const NAV = [
@@ -159,6 +188,9 @@ function layout({ pagePath, title, description, main, crumbs, scripts = [], grap
     "@context": "https://schema.org",
     "@graph": graph.filter(Boolean),
   };
+  const backendAttrs = scripts.includes("js/backend.js") && SHARED
+    ? ` data-backend-url="${esc(backendUrl)}" data-backend-key="${esc(backendKey)}"`
+    : "";
   const scriptTags = ["js/main.js", ...scripts].map((file) => `<script src="${esc(asset(file))}" defer></script>`).join("");
   const image = asset("assets/og.png");
   return `<!DOCTYPE html>
@@ -187,7 +219,7 @@ function layout({ pagePath, title, description, main, crumbs, scripts = [], grap
 <noscript><style>@media (max-width:860px){.nav-toggle{display:none}.site-nav{display:block}}</style></noscript>
 <script type="application/ld+json">${jsonLd(ld)}</script>
 </head>
-<body ${bodyAttrs} data-contact-email="${esc(config.contactEmail || "")}">
+<body ${bodyAttrs}${backendAttrs} data-contact-email="${esc(config.contactEmail || "")}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="crisis-bar"><p>If you or someone with you is in crisis, call or text <a href="https://988lifeline.org/">988</a>. If danger is immediate, call 911. This site cannot send help.</p></div>
 <header class="site-header">
@@ -241,6 +273,11 @@ ${main}
 ${scriptTags}
 </body>
 </html>`;
+}
+
+/** Honeypot field for the no-account spam check. People never see it. */
+function trap(id) {
+  return `<div class="trap" aria-hidden="true"><label for="${id}">Leave this box empty</label><input id="${id}" name="website_confirm" type="text" tabindex="-1" autocomplete="off" data-trap></div>`;
 }
 
 function emit(pagePath, opts) {
@@ -393,8 +430,10 @@ function guidelinesPage() {
 <h2>If you are in crisis</h2>
 <p>Do not wait for a reply. Call or text <a href="https://988lifeline.org/" rel="noopener noreferrer">988</a>. Call 911 if someone is in immediate danger. This board is not watched in real time.</p>
 <h2>How moderation works</h2>
-<p>There is no paid moderator sitting on the local board, because the local board lives in your browser. The Hide button removes a post on your device only. That is a real limit, and it is disclosed on the <a href="${esc(pageHref("community"))}">community page</a>.</p>
-<p>Orientation posts are written by the site. If a family exports posts and the site keeper adds them to the shared file, the keeper should refuse anything that breaks these rules: child privacy, money asks, cure claims, or cruelty. Shared posts are a curated file, not a free-for-all feed.</p>
+${SHARED
+    ? `<p>Posts, replies, jobs, and listings are shared with every visitor as soon as they are written. The people who run Autism Mafia take down anything that breaks these rules: child privacy, money asks, cure claims, or cruelty. There is no paid moderator watching around the clock, so use the <a href="${esc(pageHref("contact"))}">contact form</a> to report a post that should come down.</p>`
+    : `<p>For now, posts you write stay on your own phone or computer, so nobody else sees them yet. The welcome notes are written by the site. When shared posting opens, the people who run Autism Mafia will take down anything that breaks these rules: child privacy, money asks, cure claims, or cruelty.</p>`}
+<p>The Hide button removes a post from your own screen only.</p>
 <p>The site does not collect accounts or passwords. Do not invent a back door by asking another parent for theirs.</p>
 </div>`;
   emit("community/guidelines", {
@@ -409,10 +448,10 @@ function communityPage() {
   const seedHtml = seedPosts.map((post) => `<article class="post"><p class="meta"><span class="badge badge-shared">From the site</span> ${esc(post.author)}</p><h3>${esc(post.title)}</h3>${post.body.split(/\n{2,}/).map((para) => `<p>${esc(para)}</p>`).join("")}</article>`).join("");
   const main = `<div class="wrap page-intro"><p class="kicker">The Table</p><h1>Community</h1>
 <p class="lede">A place to ask for a script, a ride, a job lead, or the name of the office that answers the phone. Not a place to publish a child.</p>
-<aside class="limit-box"><p><strong>How posting works.</strong> Posts you write are saved in this browser only (localStorage). Another phone, another computer, or a cleared browser will not see them. The welcome notes below are shared with everyone because they are part of the site.</p>
-<p>To share a post with other families for real, export the JSON file and send it to the person who keeps the site. They can add it to <code>docs/data/community.json</code> and publish the site again. Until that happens, treat every new post as private to this device. Read the <a href="${esc(pageHref("community/guidelines"))}">guidelines</a> before you write.</p></aside>
-<p class="no-print"><button class="secondary" type="button" id="export-posts">Export posts from this device</button></p>
-<p class="no-print"><label for="import-posts">Import a community JSON file onto this device</label><input id="import-posts" type="file" accept="application/json,.json"></p>
+<aside class="limit-box">${SHARED
+    ? `<p><strong>How posting works.</strong> Posts and replies you share here can be read by every visitor, on any phone or computer. No account is needed. Use a nickname, and write as if a stranger will read it, because one will.</p>`
+    : `<p><strong>How posting works.</strong> For now, posts and replies you write stay on this phone or computer. Other families cannot see them yet. The welcome notes below are part of the site, so everyone sees those.</p>`}
+<p>Read the <a href="${esc(pageHref("community/guidelines"))}">guidelines</a> before you write.</p></aside>
 <form id="post-form" class="form-card no-print">
 <h2>Write a post</h2>
 <div class="form-row">
@@ -430,8 +469,9 @@ function communityPage() {
 <div class="field"><label for="post-title">Title</label><input id="post-title" maxlength="120" required></div>
 <div class="field"><label for="post-body">Post</label><textarea id="post-body" maxlength="2000" required></textarea><p class="counter" id="post-counter">0 / 2000</p></div>
 <label class="check"><input id="post-privacy" type="checkbox" required><span>I will not include a child's full name, photo, school, address, medical records, or government ID numbers.</span></label>
+${trap("post-website-confirm")}
 <p id="post-errors" class="errors" role="alert"></p>
-<button class="primary" type="submit">Save post on this device</button>
+<button class="primary" type="submit">${SHARED ? "Share post" : "Save post on this device"}</button>
 </form>
 <div class="filters no-print">
 <div class="field-grow"><label for="post-search">Search posts</label><input id="post-search" type="search"></div>
@@ -448,13 +488,15 @@ function communityPage() {
 </div>
 <p id="post-count" class="fine"></p>
 <div id="post-list">${seedHtml}</div>
-<noscript><p>Reading the welcome posts works without JavaScript. Writing, replies, search, and saving need JavaScript. Nothing you type is sent to a server.</p></noscript>
+<noscript><p>Reading the welcome posts works without JavaScript. ${SHARED ? "Reading shared posts, writing, replies, and search need JavaScript." : "Writing, replies, search, and saving need JavaScript."}</p></noscript>
 </div>`;
   emit("community", {
     title: "Community",
-    description: "The Autism Mafia community table. Read orientation posts, and write notes that stay on your device until a family publishes them. Children's privacy comes first.",
+    description: SHARED
+      ? "The Autism Mafia community table. Ask for a script, a ride, or a job lead, and read what other families share. No account needed. Children's privacy comes first."
+      : "The Autism Mafia community table. Read the welcome notes, and write posts and replies of your own. Children's privacy comes first.",
     crumbs: [{ name: "Home", path: "" }, { name: "Community", path: "community" }],
-    scripts: ["js/community.js"],
+    scripts: ["js/backend.js", "js/community.js"],
     bodyAttrs: `data-community="${esc(asset("data/community.json"))}"`,
     main,
   });
@@ -463,7 +505,9 @@ function communityPage() {
 function jobsPage() {
   const main = `<div class="wrap page-intro"><p class="kicker">Openings</p><h1>Jobs for the family</h1>
 <p class="lede">When there is an opening, we pass it to our own. Real jobs only. The board starts empty because made-up employers would be a lie.</p>
-<aside class="limit-box"><p>A job you add is stored in this browser. Other families cannot see it until you export the file and the site keeper adds it to <code>docs/data/jobs.json</code>, then republishes. Shared listings, once published, show a "Family list" badge. Device listings show "On this device."</p></aside>
+<aside class="limit-box">${SHARED
+    ? `<p>A job you share here can be read by every visitor right away and shows a "Family list" badge. No account is needed. Only post contact details you are willing to make public.</p>`
+    : `<p>For now, a job you add stays on this phone or computer and shows an "Only on this device" badge. Other families cannot see it yet.</p>`}</aside>
 <div class="filters">
 <div class="field-grow"><label for="filter-query">Search</label><input id="filter-query" type="search"></div>
 <div class="field"><label for="filter-state">Place</label><select id="filter-state">${stateOptions({ any: true, remote: true })}</select></div>
@@ -489,27 +533,26 @@ function jobsPage() {
 </div>
 <div class="field"><label for="job-body">What the work is</label><textarea id="job-body" name="body" maxlength="2000" required></textarea></div>
 <div class="field"><label for="job-contact">How to reply</label><input id="job-contact" name="contact" maxlength="160" placeholder="An email or phone you are willing to make public"></div>
-<label class="check"><input name="honest" type="checkbox" required><span>This is a real opening. I will not charge a fee to apply, ask for a Social Security number, or post a child's name, photo, or home address. I understand that if this is published, these words become public.</span></label>
+<label class="check"><input name="honest" type="checkbox" required><span>This is a real opening. I will not charge a fee to apply, ask for a Social Security number, or post a child's name, photo, or home address. I understand that a shared listing is public.</span></label>
+${trap("job-website-confirm")}
 <p id="listing-errors" class="errors" role="alert"></p>
-<button class="primary" type="submit">Save opening on this device</button>
+<button class="primary" type="submit">${SHARED ? "Share opening" : "Save opening on this device"}</button>
 </form>
-<p><button class="secondary" id="export-listings" type="button">Export openings from this device</button></p>
-<p><label for="import-listings">Import a jobs JSON file onto this device</label><input id="import-listings" type="file" accept="application/json,.json"></p>
 <h2>Questions families ask</h2>
 <div class="faq prose">
-<article><h3>Why don't I see jobs from other cities yet?</h3><p>Because nobody has published a shared file. What you save here is not a national database. That is honest. A fake "hiring now" board would waste a tired person's evening.</p></article>
+<article><h3>Why don't I see jobs from other cities yet?</h3><p>${SHARED ? "Because families add them one at a time, and the board started empty." : "Because shared posting is not open yet, so each opening stays on the device where it was written."} We will not fill it with made-up employers. A fake "hiring now" board would waste a tired person's evening.</p></article>
 <article><h3>Can I post a job at my family business?</h3><p>Yes, if it is a real job with real pay or a clearly labeled volunteer role. Put the business on the <a href="${esc(pageHref("directory"))}">directory</a> too if your family owns it.</p></article>
 </div>
 </div>`;
   const faq = [
-    { q: "Why don't I see jobs from other cities yet?", a: "Because nobody has published a shared file. What you save here is not a national database." },
+    { q: "Why don't I see jobs from other cities yet?", a: SHARED ? "Because families add them one at a time, and the board started empty. We will not fill it with made-up employers." : "Because shared posting is not open yet, so each opening stays on the device where it was written. We will not fill it with made-up employers." },
     { q: "Can I post a job at my family business?", a: "Yes, if it is a real job with real pay or a clearly labeled volunteer role." },
   ];
   emit("jobs", {
     title: "Job board",
-    description: "A job board for autism families. Post a real opening on this device, or read shared listings once a family publishes them. No fees, no invented employers.",
+    description: "A job board for autism families. Post a real opening, find work that fits, and pass leads to our own. No fees, no invented employers.",
     crumbs: [{ name: "Home", path: "" }, { name: "Jobs", path: "jobs" }],
-    scripts: ["js/boards.js"],
+    scripts: ["js/backend.js", "js/boards.js"],
     bodyAttrs: `data-board="jobs" data-shared="${esc(asset("data/jobs.json"))}"`,
     graph: [faqLd(faq)],
     main,
@@ -519,7 +562,7 @@ function jobsPage() {
 function directoryPage() {
   const main = `<div class="wrap page-intro"><p class="kicker">The Roll</p><h1>Businesses owned by autism families</h1>
 <p class="lede">Hire the family. Eat at the family place. Call the family electrician. Listings are self-submitted by people who say an autistic person owns the business or helps run it. Autism Mafia does not verify ownership and does not certify quality.</p>
-<aside class="limit-box"><p>There is no starter list of pretend shops. Add a business and it stays in this browser until you export it and the site keeper puts it in <code>docs/data/businesses.json</code>. Do not claim a business is family-owned unless you know that it is.</p></aside>
+<aside class="limit-box"><p>There is no starter list of pretend shops. ${SHARED ? "A business you add here can be read by every visitor right away." : "For now, a business you add stays on this phone or computer. Other families cannot see it yet."} Do not claim a business is family-owned unless you know that it is.</p></aside>
 <div class="filters">
 <div class="field-grow"><label for="filter-query">Search</label><input id="filter-query" type="search"></div>
 <div class="field"><label for="filter-state">State</label><select id="filter-state">${stateOptions({ any: true, remote: true })}</select></div>
@@ -548,18 +591,17 @@ function directoryPage() {
 </div>
 <div class="field"><label for="biz-body">What you do</label><textarea id="biz-body" name="body" maxlength="2000" required></textarea></div>
 <div class="field"><label for="biz-contact">How a customer should start</label><input id="biz-contact" name="contact" maxlength="160"></div>
-<label class="check"><input name="honest" type="checkbox" required><span>An autistic person owns this business or helps run it, or I am that person. I will not claim this business cures autism. I will not post a child's full name, photo, or home address. I understand a published listing is public, and that Autism Mafia does not check my claim.</span></label>
+<label class="check"><input name="honest" type="checkbox" required><span>An autistic person owns this business or helps run it, or I am that person. I will not claim this business cures autism. I will not post a child's full name, photo, or home address. I understand a shared listing is public, and that Autism Mafia does not check my claim.</span></label>
+${trap("biz-website-confirm")}
 <p id="listing-errors" class="errors" role="alert"></p>
-<button class="primary" type="submit">Save listing on this device</button>
+<button class="primary" type="submit">${SHARED ? "Share listing" : "Save listing on this device"}</button>
 </form>
-<p><button class="secondary" id="export-listings" type="button">Export listings from this device</button></p>
-<p><label for="import-listings">Import a businesses JSON file onto this device</label><input id="import-listings" type="file" accept="application/json,.json"></p>
 </div>`;
   emit("directory", {
     title: "Family business directory",
-    description: "A directory of businesses owned or run by autism families. Submit a listing on this device. Nothing is invented, and nothing is certified.",
+    description: "A directory of businesses owned or run by autism families. Hire the family, and add your own listing. Nothing is invented, and nothing is certified.",
     crumbs: [{ name: "Home", path: "" }, { name: "Businesses", path: "directory" }],
-    scripts: ["js/boards.js"],
+    scripts: ["js/backend.js", "js/boards.js"],
     bodyAttrs: `data-board="directory" data-shared="${esc(asset("data/businesses.json"))}"`,
     main,
   });
@@ -975,52 +1017,70 @@ function crisisPage() {
 
 function contactPage() {
   const hasEmail = Boolean(config.contactEmail);
+  const intro = SHARED
+    ? "Send a note to the people who run Autism Mafia. Only they can read it. Add your email if you would like a reply."
+    : `This form does not send messages yet. It writes your note into a box on this page so you can copy it and keep it.${hasEmail ? " You can also open it in your email app." : ""}`;
   const main = `<div class="wrap page-intro prose"><p class="kicker">Care</p><h1>Contact</h1>
-<p class="lede">This form does not send anything to a server. It writes your note into a box on this page so you can copy it. ${hasEmail ? "You can also open it in your email app." : "The site keeper has not published an email address yet, so there is nowhere for this page to deliver mail. Copy the note and hold it until they do, or send it by whatever public address they later add in the site config."}</p>
+<p class="lede">${intro}</p>
 <form id="contact-form" class="form-card">
 <div class="field"><label for="contact-name">Your name</label><input id="contact-name" autocomplete="name" maxlength="80"></div>
-<div class="field"><label for="contact-email">Your email, if you want it in the note</label><input id="contact-email" type="email" autocomplete="email" maxlength="120"></div>
+<div class="field"><label for="contact-email">Your email, if you want a reply</label><input id="contact-email" type="email" autocomplete="email" maxlength="120"></div>
 <div class="field"><label for="contact-topic">Topic</label><select id="contact-topic">
 <option>A correction to a link</option>
 <option>A resource to add</option>
-<option>A community post to publish</option>
-<option>A job or business listing to publish</option>
+<option>Report a post or listing</option>
+<option>A question about a job or business listing</option>
 <option>Something else</option>
 </select></div>
-<div class="field"><label for="contact-message">Message</label><textarea id="contact-message" required maxlength="4000"></textarea></div>
-<button class="primary" type="submit">Prepare the note</button>
-<button class="secondary" id="contact-copy" type="button">Copy the note</button>
+<div class="field"><label for="contact-message">Message</label><textarea id="contact-message" required minlength="10" maxlength="4000"></textarea></div>
+${trap("contact-website-confirm")}
+<button class="primary" type="submit">${SHARED ? "Send message" : "Prepare the note"}</button>
+${SHARED ? "" : `<button class="secondary" id="contact-copy" type="button">Copy the note</button>`}
 <p id="contact-status" class="status" role="status"></p>
-<label for="contact-ready">Note, ready to copy. Still not sent.</label>
+${SHARED ? "" : `<label for="contact-ready">Note, ready to copy. Not sent.</label>
 <textarea id="contact-ready" class="hidden" readonly></textarea>
-<p><a id="contact-mailto" class="button hidden" href="#">Open in your email app</a></p>
+<p><a id="contact-mailto" class="button hidden" href="#">Open in your email app</a></p>`}
 </form>
-<aside class="note"><p>Do not send Social Security numbers, medical records, photos of children, or payment information. For a correction, name the page and the official link you think we should use. For a crisis, use <a href="${esc(pageHref("crisis"))}">988 or 911</a>, not this form.</p></aside>
+<aside class="note"><p>Do not send Social Security numbers, medical records, photos of children, or payment information. For a correction, name the page and the official link you think we should use. To report a post, give its title. For a crisis, use <a href="${esc(pageHref("crisis"))}">988 or 911</a>, not this form.</p></aside>
 </div>`;
   emit("contact", {
     title: "Contact",
-    description: "Write a note to the Autism Mafia site keeper. The form prepares the message on your device and does not send it to a server.",
+    description: SHARED
+      ? "Send a note to the people who run Autism Mafia: a correction, a resource to add, or a post to report."
+      : "Write a note to the people who run Autism Mafia: a correction, a resource to add, or a question.",
     crumbs: [{ name: "Home", path: "" }, { name: "Contact", path: "contact" }],
+    scripts: ["js/backend.js"],
     main,
   });
 }
 
 function privacyPage() {
   const main = `<div class="wrap page-intro prose"><p class="kicker">Care</p><h1>Privacy</h1>
-<p>Autism Mafia is a static website. It does not have user accounts, passwords, or a database of families. It does not ask for payment details, Social Security numbers, Medicaid numbers, or photos of children. Please do not put those in a post anyway.</p>
+<p>Autism Mafia does not have user accounts or passwords. It does not ask for payment details, Social Security numbers, Medicaid numbers, or photos of children. Please do not put those in a post anyway. The forms try to stop Social Security numbers and long ID numbers before they are saved.</p>
+${SHARED ? `<h2>What other people can see</h2>
+<p>Pages, articles, and state guides are public, like any website. Community posts, replies, job openings, and business listings you share are public too: every visitor can read the nickname and the words you wrote. Read your own words as if a stranger will, because one will. You cannot edit or delete a shared post yourself. Use the <a href="${esc(pageHref("contact"))}">contact form</a> to ask for one to be taken down.</p>
+<h2>Where shared posts are kept</h2>
+<p>Shared posts, listings, and contact messages are stored with Supabase, a database service, under rules that let visitors read posts and add new ones but never change or delete anyone else's. Like any web service, it can see ordinary request details such as IP addresses.</p>
+<h2>What the contact form does</h2>
+<p>The contact form sends your name, the email you choose to give, the topic, and your message to the people who run Autism Mafia. Other visitors cannot read it. Leave the email box empty if you do not want a reply.</p>
 <h2>What stays on your device</h2>
 <ul>
-<li>Community posts, replies, and the posts you choose to hide are stored in this browser's localStorage.</li>
-<li>Job and business listings you add are stored the same way.</li>
-<li>Checklist ticks and the emergency card are stored the same way, if you save them.</li>
-<li>Clearing site data, using a private window, or switching devices removes that local copy. Export a JSON file first if you want a backup.</li>
+<li>Checklist ticks and the emergency card stay on your phone or computer, if you save them. They are never uploaded.</li>
+<li>The posts you choose to hide, and the posts you marked "I'm with you," are remembered on your device only.</li>
+<li>Clearing your browser's site data, using a private window, or switching devices removes those saved items.</li>
+</ul>` : `<h2>What stays on your device</h2>
+<ul>
+<li>Community posts and replies you write, and the posts you choose to hide, stay on your phone or computer. They are not uploaded.</li>
+<li>Job and business listings you add stay on your device the same way.</li>
+<li>Checklist ticks and the emergency card stay on your device too, if you save them.</li>
+<li>Clearing your browser's site data, using a private window, or switching devices removes those saved items.</li>
 </ul>
 <h2>What other people can see</h2>
-<p>Pages, articles, and state guides are public, like any website. Orientation posts are public because they are part of the pages. A listing or community post becomes public only if a person exports it and the site keeper publishes it in the shared data files. Read your own words as if a stranger will, because that is the point of publishing.</p>
-<h2>What this form does</h2>
-<p>The contact form does not transmit the message. It shows the text so you can copy it. If a contact email is added later, the page can open your own email app. That handoff is your email program, not a form backend run by this site.</p>
+<p>Pages, articles, and state guides are public, like any website. The welcome notes on the community page are public because they are part of the site. Shared posting is not open yet, so other families cannot see the posts and listings you write. If that changes, this page will say so first.</p>
+<h2>What the contact form does</h2>
+<p>The contact form does not send your message yet. It shows the text so you can copy it.</p>`}
 <h2>Hosting</h2>
-<p>If the site is on GitHub Pages or another free static host, that host can see ordinary server logs, such as IP addresses, the way any website host does. Autism Mafia does not add trackers, ads, or third-party analytics. Fonts are files on the site, not a call to a font service.</p>
+<p>The site is hosted on GitHub Pages, which can see ordinary server logs, such as IP addresses, the way any website host does. Autism Mafia does not add trackers, ads, or third-party analytics. Fonts are files on the site, not a call to a font service.</p>
 <h2>Children</h2>
 <p>Do not use this site to publish a child's identity. The emergency card is for your printer and your refrigerator, not for a feed. The guidelines are the house rule.</p>
 <h2>External links</h2>

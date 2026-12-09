@@ -3,6 +3,9 @@ import path from "path";
 import puppeteer from "/tmp/am-tools/node_modules/puppeteer-core/lib/esm/puppeteer/puppeteer-core.js";
 
 const base = process.env.BASE || "http://127.0.0.1:8765/autism-mafia/";
+// SHARED=1 when the build was made with a shared board address and key.
+const shared = process.env.SHARED === "1";
+const settle = () => new Promise((resolve) => setTimeout(resolve, shared ? 3200 : 0));
 const outDir = path.resolve("artifacts/screenshots");
 fs.mkdirSync(outDir, { recursive: true });
 
@@ -70,6 +73,12 @@ try {
 
   await desktop.page.goto(base + "community/", { waitUntil: "networkidle0" });
   await desktop.page.waitForFunction(() => document.querySelectorAll("#post-list article").length >= 4);
+  const communityText = await desktop.page.$eval("main", (el) => el.innerText);
+  check(!/localStorage|site keeper|docs\/data|JSON|export/i.test(communityText), "community has no developer wording");
+  check(!(await desktop.page.$("#export-posts")) && !(await desktop.page.$("#import-posts")), "export controls removed");
+  const limitText = await desktop.page.$eval(".limit-box", (el) => el.innerText);
+  check(shared === /every visitor/.test(limitText), "community wording matches shared mode");
+  await settle();
   await desktop.page.type("#post-nickname", "River");
   await desktop.page.type("#post-title", "Short");
   await desktop.page.type("#post-body", "We are in Texas and want the sentence to use when we call about an interest list. No names of children in this note.");
@@ -80,7 +89,7 @@ try {
   await desktop.page.type("#post-title", "Need a LIDDA call script");
   await desktop.page.click("#post-form button.primary");
   await desktop.page.waitForFunction(() => document.body.innerText.includes("Need a LIDDA call script"));
-  const replyInputs = await desktop.page.$$(".replies form input");
+  const replyInputs = await desktop.page.$$(".replies form input:not([data-trap])");
   check(replyInputs.length >= 2, "reply form");
   await replyInputs[0].type("Juniper");
   await replyInputs[1].type("Ask them to read back the date your name was added.");
@@ -92,6 +101,7 @@ try {
   await shoot(desktop.page, "community-desktop.png");
 
   await desktop.page.goto(base + "jobs/", { waitUntil: "networkidle0" });
+  await settle();
   await desktop.page.type("#job-author", "River");
   await desktop.page.type("#job-title", "Saturday bakery counter");
   await desktop.page.select("#job-state", "Texas");
@@ -107,6 +117,7 @@ try {
   await desktop.page.waitForFunction(() => document.body.innerText.includes("Saturday bakery counter"));
 
   await desktop.page.goto(base + "directory/", { waitUntil: "networkidle0" });
+  await settle();
   await desktop.page.type("#biz-author", "River");
   await desktop.page.type("#biz-name", "Table Light Bakery");
   await desktop.page.select("#biz-state", "Texas");
@@ -148,12 +159,21 @@ try {
   await desktop.page.goto(base + "contact/", { waitUntil: "networkidle0" });
   await desktop.page.type("#contact-name", "River");
   await desktop.page.type("#contact-message", "The Texas ECI link should stay the official HHS page.");
+  await settle();
   await desktop.page.click('#contact-form button.primary');
-  await desktop.page.waitForFunction(() => /Nothing was sent/.test(document.querySelector("#contact-status").textContent));
-  const ready = await desktop.page.$eval("#contact-ready", (el) => el.value);
-  check(ready.includes("official HHS page"), "contact note");
+  if (shared) {
+    await desktop.page.waitForFunction(() => /message was sent/.test(document.querySelector("#contact-status").textContent));
+  } else {
+    await desktop.page.waitForFunction(() => /not been sent/.test(document.querySelector("#contact-status").textContent));
+    const ready = await desktop.page.$eval("#contact-ready", (el) => el.value);
+    check(ready.includes("official HHS page"), "contact note");
+  }
 
   await desktop.page.goto(base + "community/", { waitUntil: "networkidle0" });
+  if (shared) {
+    // Shared posts written earlier are visible after a fresh load.
+    await desktop.page.waitForFunction(() => document.body.innerText.includes("Need a LIDDA call script") && document.body.innerText.includes("Ask them to read back"));
+  }
   await desktop.page.type("#post-nickname", "River");
   await desktop.page.type("#post-title", "Please do not store this number");
   await desktop.page.type("#post-body", "Someone asked me to paste 123-45-6789 and I should be stopped before this saves.");

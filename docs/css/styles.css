@@ -513,3 +513,6 @@ th { font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; }
   .card-sheet, .check-list li, .prose { break-inside: avoid; }
   .button, button { display: none; }
 }
+
+/* Honeypot for the no-account spam check. Off-screen, not display:none, so simple bots still fill it. */
+.trap { position: absolute !important; left: -10000px !important; top: auto; width: 1px; height: 1px; overflow: hidden; }

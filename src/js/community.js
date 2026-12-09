@@ -11,6 +11,7 @@
   var count = document.getElementById("post-count");
   var search = document.getElementById("post-search");
   var filter = document.getElementById("post-filter");
+  var counter = document.getElementById("post-counter");
 
   function load(key, fallback) {
     try {
@@ -28,11 +29,13 @@
   var hidden = load(HIDE, []);
   var supported = load(SUPPORT, []);
   var sharedPosts = [];
+  var tablePosts = [];
+  var backend = window.AMBackend && window.AMBackend.enabled ? window.AMBackend : null;
 
   function allPosts() {
     var ids = {};
     var merged = [];
-    localPosts.concat(sharedPosts).forEach(function (post) {
+    localPosts.concat(tablePosts, sharedPosts).forEach(function (post) {
       if (!post || !post.id || ids[post.id] || hidden.indexOf(post.id) !== -1) return;
       ids[post.id] = true;
       merged.push(post);
@@ -73,7 +76,8 @@
     var article = el("article", "post");
     article.id = "post-" + post.id;
     var meta = el("p", "meta");
-    meta.appendChild(el("span", post.kind === "orientation" ? "badge badge-shared" : "badge", post.kind === "orientation" ? "From the site" : "On this device"));
+    var badgeText = post.kind === "orientation" ? "From the site" : post.kind === "shared" ? "Family table" : "Only on this device";
+    meta.appendChild(el("span", post.kind === "local" ? "badge" : "badge badge-shared", badgeText));
     meta.appendChild(document.createTextNode(" " + post.author + " · " + formatDate(post.createdAt) + " · " + label(post.category)));
     article.appendChild(meta);
     article.appendChild(el("h3", "", post.title));
@@ -127,6 +131,17 @@
       body.className = "field-grow";
       var go = el("button", "secondary", "Reply");
       go.type = "submit";
+      if (post.kind === "shared") {
+        var trap = document.createElement("input");
+        trap.type = "text";
+        trap.tabIndex = -1;
+        trap.autocomplete = "off";
+        trap.className = "trap";
+        trap.setAttribute("aria-hidden", "true");
+        trap.setAttribute("data-trap", "");
+        trap.name = "website_confirm";
+        replyForm.appendChild(trap);
+      }
       replyForm.appendChild(nick);
       replyForm.appendChild(body);
       replyForm.appendChild(go);
@@ -134,6 +149,22 @@
         event.preventDefault();
         if (!privacyOk(body.value)) {
           errors.textContent = "That reply looks like a Social Security number or another long ID. Take it out.";
+          return;
+        }
+        if (nick.value.trim().length < 2 || body.value.trim().length < 2) {
+          errors.textContent = "Add a nickname and a reply.";
+          return;
+        }
+        if (post.kind === "shared") {
+          if (backend.spamCheck(replyForm) === "trap") { replyForm.reset(); return; }
+          go.disabled = true;
+          backend.insert("replies", { post_id: post.id, author: nick.value.trim(), body: body.value.trim() }, false).then(function () {
+            errors.textContent = "";
+            return loadTable();
+          }).catch(function (err) {
+            errors.textContent = err.message;
+            go.disabled = false;
+          });
           return;
         }
         var target = localPosts.find(function (item) { return item.id === post.id; });
@@ -204,6 +235,26 @@
       return;
     }
     errors.textContent = "";
+    if (backend) {
+      var spam = backend.spamCheck(form);
+      if (spam === "trap") { form.reset(); return; }
+      if (spam === "fast") { errors.textContent = "That was quick. Take a breath, then press Share again."; return; }
+      var button = form.querySelector("button[type=submit]");
+      button.disabled = true;
+      backend.insert("posts", { author: nickname, title: title, category: category, body: body }, true).then(function () {
+        form.reset();
+        if (filter) filter.value = "all";
+        if (search) search.value = "";
+        if (counter) counter.textContent = "0 / 2000";
+        return loadTable();
+      }).then(function () {
+        var first = list.querySelector(".post");
+        if (first) { first.setAttribute("tabindex", "-1"); first.focus(); }
+      }).catch(function (err) {
+        errors.textContent = err.message;
+      }).then(function () { button.disabled = false; });
+      return;
+    }
     localPosts.push({
       id: uid(),
       kind: "local",
@@ -238,63 +289,37 @@
   });
 
   var bodyField = document.getElementById("post-body");
-  var counter = document.getElementById("post-counter");
   if (bodyField && counter) {
     bodyField.addEventListener("input", function () {
       counter.textContent = bodyField.value.length + " / 2000";
     });
   }
 
-  document.getElementById("export-posts").addEventListener("click", function () {
-    var blob = new Blob([JSON.stringify({ posts: localPosts }, null, 2)], { type: "application/json" });
-    var link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = "autism-mafia-community.json";
-    link.click();
-    URL.revokeObjectURL(link.href);
-  });
-
-  document.getElementById("import-posts").addEventListener("change", function (event) {
-    var file = event.target.files && event.target.files[0];
-    if (!file) return;
-    var reader = new FileReader();
-    reader.onload = function () {
-      try {
-        var data = JSON.parse(String(reader.result));
-        var incoming = Array.isArray(data) ? data : data.posts;
-        if (!Array.isArray(incoming)) throw new Error("bad");
-        var known = {};
-        localPosts.forEach(function (post) { known[post.id] = true; });
-        incoming.forEach(function (post) {
-          if (!post || !post.id || !post.title || !post.body || known[post.id]) return;
-          if (post.kind === "orientation") return;
-          localPosts.push({
-            id: String(post.id),
-            kind: "local",
-            author: String(post.author || "Family").slice(0, 40),
-            title: String(post.title).slice(0, 120),
-            category: String(post.category || "practical"),
-            body: String(post.body).slice(0, 2000),
-            createdAt: post.createdAt || new Date().toISOString(),
-            replies: Array.isArray(post.replies) ? post.replies.slice(0, 50).map(function (reply) {
-              return {
-                id: String(reply.id || uid()),
-                author: String(reply.author || "Family").slice(0, 40),
-                body: String(reply.body || "").slice(0, 600),
-                createdAt: reply.createdAt || new Date().toISOString()
-              };
-            }) : []
-          });
-        });
-        save(KEY, localPosts);
-        errors.textContent = "Imported posts onto this device. They are still not public.";
-        render();
-      } catch (err) {
-        errors.textContent = "That file was not a community export this site understands.";
-      }
-    };
-    reader.readAsText(file);
-  });
+  function loadTable() {
+    if (!backend) return Promise.resolve();
+    var query = "select=id,created_at,author,title,category,body,replies(id,created_at,author,body)" +
+      "&order=created_at.desc&limit=200&replies.order=created_at.asc";
+    return backend.list("posts", query).then(function (rows) {
+      tablePosts = (rows || []).map(function (row) {
+        return {
+          id: row.id,
+          kind: "shared",
+          author: row.author,
+          title: row.title,
+          category: row.category,
+          body: row.body,
+          createdAt: row.created_at,
+          replies: (row.replies || []).map(function (reply) {
+            return { id: reply.id, author: reply.author, body: reply.body, createdAt: reply.created_at };
+          })
+        };
+      });
+      render();
+    }).catch(function () {
+      errors.textContent = "The shared board could not be reached right now. The welcome notes still work. Please try again later.";
+    });
+  }
+  loadTable();
 
   fetch(sharedUrl).then(function (response) {
     if (!response.ok) throw new Error("no shared");

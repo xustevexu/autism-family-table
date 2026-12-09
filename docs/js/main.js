@@ -98,10 +98,35 @@
         status.textContent = "Write at least a sentence so the note is useful.";
         return;
       }
+      var backend = window.AMBackend && window.AMBackend.enabled ? window.AMBackend : null;
+      if (backend) {
+        var spam = backend.spamCheck(contactForm);
+        if (spam === "trap") { contactForm.reset(); status.textContent = "Thank you. Your message was sent."; return; }
+        if (spam === "fast") { status.textContent = "That was quick. Take a breath, then press Send again."; return; }
+        if (/\b\d{3}-\d{2}-\d{4}\b/.test(message) || /\b\d{13,16}\b/.test(message)) {
+          status.textContent = "Take out Social Security numbers and long ID or card numbers, then send.";
+          return;
+        }
+        var sendButton = contactForm.querySelector("button[type=submit]");
+        sendButton.disabled = true;
+        status.textContent = "Sending...";
+        backend.insert("contact_messages", {
+          name: document.getElementById("contact-name").value.trim(),
+          email: document.getElementById("contact-email").value.trim(),
+          topic: document.getElementById("contact-topic").value,
+          message: message
+        }, false).then(function () {
+          contactForm.reset();
+          status.textContent = "Thank you. Your message was sent. Only the people who run Autism Mafia can read it.";
+        }).catch(function (err) {
+          status.textContent = err.message + " You can also copy the note and keep it.";
+        }).then(function () { sendButton.disabled = false; });
+        return;
+      }
       var text = buildMessage();
       ready.value = text;
       ready.classList.remove("hidden");
-      status.textContent = "Nothing was sent to a server. Your note is in the box below. Copy it, or open it in your email app if an address is published.";
+      status.textContent = "Your note is ready in the box below. It has not been sent. Copy it" + (emailTo ? ", or open it in your email app." : " and keep it for now.");
       if (mailto) {
         if (emailTo) {
           var subject = document.getElementById("contact-topic").value;
@@ -121,16 +146,16 @@
         ready.classList.remove("hidden");
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(function () {
-            status.textContent = "Copied. Still nothing was sent to a server.";
+            status.textContent = "Copied. It has not been sent.";
           }).catch(function () {
             ready.focus();
             ready.select();
-            status.textContent = "Select the note and copy it. Nothing was sent to a server.";
+            status.textContent = "Select the note and copy it. It has not been sent.";
           });
         } else {
           ready.focus();
           ready.select();
-          status.textContent = "Select the note and copy it. Nothing was sent to a server.";
+          status.textContent = "Select the note and copy it. It has not been sent.";
         }
       });
     }

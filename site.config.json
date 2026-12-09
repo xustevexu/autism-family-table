@@ -6,5 +6,10 @@
   "locale": "en_US",
   "founder": "Stephen Babcock",
   "contentDate": "2026-12-09",
-  "defaultBranchNote": "Set siteUrl to the real public address, then run node build.mjs again, before you rely on canonical links."
+  "defaultBranchNote": "Set siteUrl to the real public address, then run node build.mjs again, before you rely on canonical links.",
+  "sharedBoard": {
+    "_note": "Paste the Supabase Project URL and the publishable key (sb_publishable_...) or legacy anon key here, then run node build.mjs. Never paste a secret or service_role key. Leave both empty to keep every board on the visitor's own device.",
+    "supabaseUrl": "",
+    "supabasePublishableKey": ""
+  }
 }

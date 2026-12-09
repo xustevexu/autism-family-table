@@ -9,6 +9,8 @@
   var sharedUrl = document.body.getAttribute("data-shared");
   var localItems = [];
   var sharedItems = [];
+  var tableItems = [];
+  var backend = window.AMBackend && window.AMBackend.enabled ? window.AMBackend : null;
 
   try {
     localItems = JSON.parse(localStorage.getItem(KEY) || "[]");
@@ -50,7 +52,7 @@
   function merged() {
     var ids = {};
     var items = [];
-    localItems.concat(sharedItems).forEach(function (item) {
+    localItems.concat(tableItems, sharedItems).forEach(function (item) {
       if (!item || !item.id || ids[item.id]) return;
       ids[item.id] = true;
       items.push(item);
@@ -78,7 +80,7 @@
     if (!items.length) {
       var empty = el("div", "note");
       empty.appendChild(el("p", "", board === "jobs"
-        ? "No openings in this view. If you know of a real job, add it. It stays on this device until a person publishes it to the family list."
+        ? (backend ? "No openings in this view yet. If you know of a real job, add it below and every family will see it." : "No openings in this view. If you know of a real job, add it below.")
         : "No businesses in this view. Family-owned listings are added by families, not invented by the site. Add yours if it belongs here."));
       list.appendChild(empty);
       return;
@@ -86,7 +88,7 @@
     items.forEach(function (item) {
       var card = el("article", "listing");
       var meta = el("p", "meta");
-      meta.appendChild(el("span", item.source === "shared" ? "badge badge-shared" : "badge", item.source === "shared" ? "Family list" : "On this device"));
+      meta.appendChild(el("span", item.source === "shared" ? "badge badge-shared" : "badge", item.source === "shared" ? "Family list" : "Only on this device"));
       meta.appendChild(document.createTextNode(" " + (item.state || "") + (item.city ? ", " + item.city : "")));
       card.appendChild(meta);
       card.appendChild(el("h3", "", item.title || item.name));
@@ -157,6 +159,7 @@
     if (!record.state) problems.push("Choose a state, or Remote if the work is not tied to a place.");
     if (record.body.length < 20) problems.push("Describe it in at least 20 characters.");
     if (!form.querySelector("[name=honest]").checked) problems.push("Confirm the listing promise.");
+    if (record.website && !safeLink(record.website)) problems.push("Start the website with http:// or https://, or leave it blank.");
     var blob = JSON.stringify(record);
     if (badSecrets(blob)) problems.push("Take out Social Security numbers and long account numbers.");
     if (cureTalk(blob)) problems.push("Listings may not claim to cure autism.");
@@ -164,7 +167,25 @@
       errors.textContent = problems.join(" ");
       return;
     }
-    errors.textContent = "Saved on this device only. Export it if you want the site keeper to publish it for everyone.";
+    if (backend) {
+      var spam = backend.spamCheck(form);
+      if (spam === "trap") { form.reset(); return; }
+      if (spam === "fast") { errors.textContent = "That was quick. Take a breath, then press the button again."; return; }
+      var row = board === "jobs"
+        ? { author: record.author, title: record.title, state: record.state, city: record.city, job_type: record.type, who: record.who, body: record.body, contact: record.contact }
+        : { author: record.author, name: record.name, state: record.state, city: record.city, category: record.category, body: record.body, contact: record.contact, website: record.website, phone: record.phone };
+      var button = form.querySelector("button[type=submit]");
+      button.disabled = true;
+      backend.insert(board === "jobs" ? "jobs" : "businesses", row, false).then(function () {
+        form.reset();
+        errors.textContent = "Shared. Every visitor can now see it.";
+        return loadTable();
+      }).catch(function (err) {
+        errors.textContent = err.message;
+      }).then(function () { button.disabled = false; });
+      return;
+    }
+    errors.textContent = "Saved on this phone or computer only. Other families cannot see it yet.";
     localItems.push(record);
     try { save(); } catch (err) {
       errors.textContent = "This browser could not store the listing.";
@@ -181,40 +202,43 @@
     if (node) node.addEventListener("change", render);
   });
 
-  document.getElementById("export-listings").addEventListener("click", function () {
-    var blob = new Blob([JSON.stringify(localItems, null, 2)], { type: "application/json" });
-    var link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = board === "jobs" ? "autism-mafia-jobs.json" : "autism-mafia-businesses.json";
-    link.click();
-    URL.revokeObjectURL(link.href);
-  });
-
-  document.getElementById("import-listings").addEventListener("change", function (event) {
-    var file = event.target.files && event.target.files[0];
-    if (!file) return;
-    var reader = new FileReader();
-    reader.onload = function () {
-      try {
-        var data = JSON.parse(String(reader.result));
-        var incoming = Array.isArray(data) ? data : data.items;
-        if (!Array.isArray(incoming)) throw new Error("bad");
-        var known = {};
-        localItems.forEach(function (item) { known[item.id] = true; });
-        incoming.forEach(function (item) {
-          if (!item || !item.id || known[item.id]) return;
-          item.source = "local";
-          localItems.push(item);
-        });
-        save();
-        errors.textContent = "Imported onto this device. Still not public until someone publishes the file.";
-        render();
-      } catch (err) {
-        errors.textContent = "That file could not be read as listings.";
-      }
-    };
-    reader.readAsText(file);
-  });
+  function loadTable() {
+    if (!backend) return Promise.resolve();
+    var table = board === "jobs" ? "jobs" : "businesses";
+    var cols = board === "jobs"
+      ? "id,created_at,author,title,state,city,job_type,who,body,contact"
+      : "id,created_at,author,name,state,city,category,body,contact,website,phone";
+    return backend.list(table, "select=" + cols + "&order=created_at.desc&limit=300").then(function (rows) {
+      tableItems = (rows || []).map(function (row) {
+        var item = {
+          id: row.id,
+          source: "shared",
+          createdAt: row.created_at,
+          author: row.author,
+          state: row.state,
+          city: row.city,
+          body: row.body,
+          contact: row.contact
+        };
+        if (board === "jobs") {
+          item.title = row.title;
+          item.type = row.job_type;
+          item.who = row.who;
+        } else {
+          item.name = row.name;
+          item.title = row.name;
+          item.category = row.category;
+          item.website = row.website;
+          item.phone = row.phone;
+        }
+        return item;
+      });
+      render();
+    }).catch(function () {
+      if (errors) errors.textContent = "The shared list could not be reached right now. Please try again later.";
+    });
+  }
+  loadTable();
 
   fetch(sharedUrl).then(function (response) {
     if (!response.ok) throw new Error("none");

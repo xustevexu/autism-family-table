@@ -41,7 +41,7 @@ State early-intervention phone numbers come from CDC's "Learn the Signs. Act Ear
 ## Project layout
 
 ```
-site.config.json     Public URL. Change this, then rebuild.
+site.config.json     Public URL and the shared board settings. Change, then rebuild.
 build.mjs            Generates docs/ from the content files. No dependencies.
 content/             States, articles, glossary, checklists, Texas links, seed posts.
 src/css, src/js      Styles and browser scripts. Copied into docs/ on build.
@@ -49,6 +49,7 @@ src/assets           Logo, seal, favicon, self-hosted fonts, social image.
 docs/                The site GitHub Pages should publish. Safe to regenerate.
 scripts/preview.sh   Local server at the /autism-mafia/ prefix.
 scripts/check-links.mjs
+supabase/schema.sql  Tables, checks, and row level security for the shared board.
 ```
 
 Type is Georgia for headlines and the system sans for text. No web fonts are downloaded, so the pages stay fast and do not jump when a font arrives.
@@ -64,31 +65,77 @@ bash scripts/preview.sh
 
 Open `http://127.0.0.1:8765/autism-mafia/`.
 
-Built links start with `/autism-mafia/` because `siteUrl` in `site.config.json` is `https://stephen-babcock.github.io/autism-mafia`. The preview script serves the `docs` folder at that prefix. If you change `siteUrl`, rebuild, and preview from a matching prefix (or from `/` if the URL has no path).
+Built links start with `/autism-mafia/` because `siteUrl` in `site.config.json` is `https://xustevexu.github.io/autism-mafia`. The preview script serves the `docs` folder at that prefix. If you change `siteUrl`, rebuild, and preview from a matching prefix (or from `/` if the URL has no path).
 
 ## How the community, jobs, and businesses work
 
-There is no paid backend and no accounts.
+The boards run in one of two modes, chosen when the site is built.
 
-- Welcome posts on the community page are part of the site. Everyone sees them.
-- A post, reply, job, or business you add is saved in **this browser only**, using `localStorage`. Another device cannot see it. Clearing site data deletes it. Export the JSON file first if you want a copy.
-- Search, filters, hide, support, checklist ticks, and the emergency card also stay on the device. The emergency card is never uploaded. Do not put a Social Security number on it.
-- To publish something for every visitor, export the JSON and add it to the matching file, then rebuild and redeploy:
-  - `docs/data/community.json`
-  - `docs/data/jobs.json`
-  - `docs/data/businesses.json`
-- Shared jobs and businesses are a JSON array. Shared community posts live under `{ "posts": [ ... ] }`. Keep the shape the export uses. Do not publish a post that names a child in full, includes a photo, or asks people for money.
-- The contact form does **not** send mail. It prepares a note you can copy. Nothing is transmitted to a server. If you later want a public inbox, set `contactEmail` in `site.config.json` and rebuild. The button will open the visitor's own email app. Still no form backend.
-- The site does not collect passwords, payment cards, or government IDs. The guidelines ask people not to post children's full names, schools, photos, or medical records.
+**Device-only mode (current).** `sharedBoard` in `site.config.json` is empty. A post, reply, job, or business someone adds stays in their own browser. Other families cannot see it. The pages say so in plain words. This is what the live site does today.
 
-A free shared option later, if you want a live thread instead of a published JSON file: [giscus](https://giscus.app/) uses GitHub Discussions and costs nothing. It is not embedded here, because it needs a public GitHub repo and a Discussions setup you control. Turn it on only after you have read its privacy notes. Until then, the browser board plus the JSON files are the working system.
+**Shared mode.** Once a free Supabase project exists and its address and public key are in `sharedBoard`, the same pages read and write a shared database straight from the browser. Every visitor sees the same posts, replies, jobs, and listings. No account is needed to post. The page wording, button labels, privacy page, and contact form switch automatically on the next build.
+
+In both modes:
+
+- Welcome posts on the community page are part of the site. Everyone sees them. Replies are turned off on them.
+- Search, filters, Hide, "I'm with you," checklist ticks, and the emergency card stay on the visitor's device. The emergency card is never uploaded.
+- The forms refuse Social Security numbers and long ID or card numbers. Listings refuse cure claims. The database repeats those checks, so a script that skips the page still cannot save them.
+- The site does not collect passwords, payment cards, or government IDs. No personal email address is published.
+
+### Turn on the shared board (free)
+
+1. Create a free project at [supabase.com](https://supabase.com/) (Free plan, no card needed). Pick a region near Texas.
+2. In the project, open **SQL Editor**, paste all of [`supabase/schema.sql`](supabase/schema.sql), and run it. It is safe to run again.
+3. Open **Project Settings, API Keys**. Copy the **Project URL** and the **publishable key** (`sb_publishable_...`). The legacy `anon` key also works. Never copy the secret or `service_role` key. The build refuses to run if you paste one.
+4. Put them in `site.config.json`:
+
+   ```json
+   "sharedBoard": {
+     "supabaseUrl": "https://YOUR-PROJECT.supabase.co",
+     "supabasePublishableKey": "sb_publishable_..."
+   }
+   ```
+
+5. Run `node build.mjs`, preview, post a test, then commit and push `docs/`.
+
+The publishable key is meant to be public. What protects the data is row level security in `schema.sql`:
+
+| Table | Visitors can read | Visitors can add | Visitors can change or delete |
+| --- | --- | --- | --- |
+| `posts` | rows where `hidden` is false | yes, with length, topic, and privacy checks | no |
+| `replies` | visible replies on visible posts | yes, only on a visible post | no |
+| `jobs` | rows where `hidden` is false | yes, with type, privacy, and no-cure checks | no |
+| `businesses` | rows where `hidden` is false | yes, website must be http(s) | no |
+| `contact_messages` | **no** | yes | no |
+
+Visitors can only fill the columns a form has. The database sets `id`, `created_at`, `hidden`, and `handled`, so nobody can back-date, pin, or un-hide a row.
+
+### Spam without accounts
+
+- Every form has a hidden "leave this box empty" field. People never see it. Simple bots fill it, and the page then quietly throws the submission away.
+- A form sent less than three seconds after the page opened is asked to try again.
+- The database caps how many rows the whole public can add (30 posts, jobs, or listings per 10 minutes per table, 60 replies per 10 minutes, 20 contact messages per hour) and rejects the exact same text twice in one day.
+
+### Moderation and messages
+
+- **Take a post down:** Supabase dashboard, **Table Editor**, open `posts` (or `replies`, `jobs`, `businesses`), set `hidden` to `true`. It disappears for everyone. Deleting the row also works.
+- **Read contact messages:** Table Editor, `contact_messages`. Set `handled` to `true` when done. Only signed-in project owners can see this table.
+- The free plan pauses a project after about a week with no activity. Data is kept, and you can restore it from the dashboard. While it is paused, the pages show a friendly "could not be reached" note and the welcome posts still work.
+
+### Local test of shared mode
+
+`AM_SUPABASE_URL` and `AM_SUPABASE_KEY` override `sharedBoard` for one build, for testing only. `scripts/browser-test.mjs` runs the device-only checks by default, and the shared checks with `SHARED=1` against a build made with a test backend.
+
+### Contact form
+
+In shared mode the contact form saves the message to `contact_messages`, where only the project owner can read it. In device-only mode it prepares a note the visitor can copy, and nothing is sent. `contactEmail` in `site.config.json` stays empty on purpose so no personal address is published.
 
 ## Add an article or fix a link
 
 1. Articles live in `content/articles.js`. Follow the block shape already there (`p`, `h2`, `ul`, `ol`, `note`). Internal links look like `[New here](/newcomer/)`. The build adds the site prefix.
 2. Glossary entries live in `content/glossary.js`. Checklists live in `content/checklists.js`.
 3. State phones and early-intervention sites live in `content/states.js`. Texas-only links live in `content/texas.js`. National links live in `content/national.js`. Only add a URL you have opened on the organization's own site.
-4. Run `node build.mjs`. The build refuses to finish if a page has an em dash, more than one `h1`, or the placeholder text "lorem ipsum".
+4. Run `node build.mjs`. The build refuses to finish if a page has an em dash, more than one `h1`, or the placeholder text "lorem ipsum", or if `sharedBoard` holds a secret key.
 5. Commit `docs/` as well as `content/`, so GitHub Pages does not need a build step.
 
 ## Deploy free on GitHub Pages

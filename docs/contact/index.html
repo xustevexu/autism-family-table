@@ -4,25 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact | Autism Mafia</title>
-<meta name="description" content="Write a note to the Autism Mafia site keeper. The form prepares the message on your device and does not send it to a server.">
+<meta name="description" content="Write a note to the people who run Autism Mafia: a correction, a resource to add, or a question.">
 <link rel="canonical" href="https://xustevexu.github.io/autism-mafia/contact/">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#4E1520">
 <meta property="og:site_name" content="Autism Mafia">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Contact | Autism Mafia">
-<meta property="og:description" content="Write a note to the Autism Mafia site keeper. The form prepares the message on your device and does not send it to a server.">
+<meta property="og:description" content="Write a note to the people who run Autism Mafia: a correction, a resource to add, or a question.">
 <meta property="og:url" content="https://xustevexu.github.io/autism-mafia/contact/">
 <meta property="og:image" content="https://xustevexu.github.io/autism-mafia/assets/og.png">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Contact | Autism Mafia">
-<meta name="twitter:description" content="Write a note to the Autism Mafia site keeper. The form prepares the message on your device and does not send it to a server.">
+<meta name="twitter:description" content="Write a note to the people who run Autism Mafia: a correction, a resource to add, or a question.">
 <meta name="twitter:image" content="https://xustevexu.github.io/autism-mafia/assets/og.png">
 <link rel="icon" href="/autism-mafia/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/autism-mafia/css/styles.css">
 <noscript><style>@media (max-width:860px){.nav-toggle{display:none}.site-nav{display:block}}</style></noscript>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://xustevexu.github.io/autism-mafia/contact/#webpage","url":"https://xustevexu.github.io/autism-mafia/contact/","name":"Contact","description":"Write a note to the Autism Mafia site keeper. The form prepares the message on your device and does not send it to a server.","isPartOf":{"@id":"https://xustevexu.github.io/autism-mafia/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xustevexu.github.io/autism-mafia/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://xustevexu.github.io/autism-mafia/contact/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://xustevexu.github.io/autism-mafia/contact/#webpage","url":"https://xustevexu.github.io/autism-mafia/contact/","name":"Contact","description":"Write a note to the people who run Autism Mafia: a correction, a resource to add, or a question.","isPartOf":{"@id":"https://xustevexu.github.io/autism-mafia/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://xustevexu.github.io/autism-mafia/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://xustevexu.github.io/autism-mafia/contact/"}]}]}</script>
 </head>
 <body  data-contact-email="">
 <a class="skip" href="#main">Skip to content</a>
@@ -38,26 +38,27 @@
 <nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/autism-mafia/">Home</a></li><li aria-current="page">Contact</li></ol></nav>
 <main id="main">
 <div class="wrap page-intro prose"><p class="kicker">Care</p><h1>Contact</h1>
-<p class="lede">This form does not send anything to a server. It writes your note into a box on this page so you can copy it. The site keeper has not published an email address yet, so there is nowhere for this page to deliver mail. Copy the note and hold it until they do, or send it by whatever public address they later add in the site config.</p>
+<p class="lede">This form does not send messages yet. It writes your note into a box on this page so you can copy it and keep it.</p>
 <form id="contact-form" class="form-card">
 <div class="field"><label for="contact-name">Your name</label><input id="contact-name" autocomplete="name" maxlength="80"></div>
-<div class="field"><label for="contact-email">Your email, if you want it in the note</label><input id="contact-email" type="email" autocomplete="email" maxlength="120"></div>
+<div class="field"><label for="contact-email">Your email, if you want a reply</label><input id="contact-email" type="email" autocomplete="email" maxlength="120"></div>
 <div class="field"><label for="contact-topic">Topic</label><select id="contact-topic">
 <option>A correction to a link</option>
 <option>A resource to add</option>
-<option>A community post to publish</option>
-<option>A job or business listing to publish</option>
+<option>Report a post or listing</option>
+<option>A question about a job or business listing</option>
 <option>Something else</option>
 </select></div>
-<div class="field"><label for="contact-message">Message</label><textarea id="contact-message" required maxlength="4000"></textarea></div>
+<div class="field"><label for="contact-message">Message</label><textarea id="contact-message" required minlength="10" maxlength="4000"></textarea></div>
+<div class="trap" aria-hidden="true"><label for="contact-website-confirm">Leave this box empty</label><input id="contact-website-confirm" name="website_confirm" type="text" tabindex="-1" autocomplete="off" data-trap></div>
 <button class="primary" type="submit">Prepare the note</button>
 <button class="secondary" id="contact-copy" type="button">Copy the note</button>
 <p id="contact-status" class="status" role="status"></p>
-<label for="contact-ready">Note, ready to copy. Still not sent.</label>
+<label for="contact-ready">Note, ready to copy. Not sent.</label>
 <textarea id="contact-ready" class="hidden" readonly></textarea>
 <p><a id="contact-mailto" class="button hidden" href="#">Open in your email app</a></p>
 </form>
-<aside class="note"><p>Do not send Social Security numbers, medical records, photos of children, or payment information. For a correction, name the page and the official link you think we should use. For a crisis, use <a href="/autism-mafia/crisis/">988 or 911</a>, not this form.</p></aside>
+<aside class="note"><p>Do not send Social Security numbers, medical records, photos of children, or payment information. For a correction, name the page and the official link you think we should use. To report a post, give its title. For a crisis, use <a href="/autism-mafia/crisis/">988 or 911</a>, not this form.</p></aside>
 </div>
 </main>
 <footer class="site-footer">
@@ -96,6 +97,6 @@
 <p>© 2026 Autism Mafia. Built for families like Stephen Babcock's.</p>
 </div>
 </footer>
-<script src="/autism-mafia/js/main.js" defer></script>
+<script src="/autism-mafia/js/main.js" defer></script><script src="/autism-mafia/js/backend.js" defer></script>
 </body>
 </html>
