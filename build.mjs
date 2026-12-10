@@ -386,7 +386,7 @@ function homePage() {
 <li><a class="card" href="${esc(pageHref("tools/emergency-card"))}"><h3>Emergency card</h3><p>A one-page card for nonspeaking kids. It never leaves your browser except to your printer.</p></a></li>
 <li><a class="card" href="${esc(pageHref("finances"))}"><h3>Money, carefully</h3><p>ABLE accounts, trusts, and SSI, with the disclaimer up front and the official links under it.</p></a></li>
 </ul></section>
-<aside class="dedication"><p class="kicker">For Luke</p><h2>A dad built this for families like his</h2><p>I'm Stephen, a Texas dad. My son Luke is profoundly autistic and non-verbal. I dedicated this site to Luke. His private life stays private. The welcome is for every family that knows this road.</p><p><a href="${esc(pageHref("about"))}">Read the story of the name</a></p></aside>
+<aside class="dedication"><p class="kicker">For Luke</p><h2>A dad built this for families like his</h2><p>I'm Stephen, a Texas dad. My son Luke is profoundly autistic and non-verbal. I dedicated this site to Luke. His private life stays private. The welcome is for every family that knows this road.</p><p><a href="${esc(pageHref("about"))}">Read my story</a></p></aside>
 </div>`;
   emit("", {
     title: "The Autism Family Table | Support for autism families",

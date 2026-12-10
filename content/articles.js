@@ -243,7 +243,7 @@ export const articles = [
       { type: "p", text: "That last one is a crisis, not a character issue. In the United States, call or text 988. If someone is in immediate danger, call 911. Tell the dispatcher if the autistic person will be safer with a quiet approach and a familiar voice. The [crisis page](/crisis/) stays one tap away on this site for the same reason." },
       { type: "h2", text: "A small system that survives a bad week" },
       { type: "p", text: "Write the backup plan on the [checklists page](/checklists/) while you are well enough to write. Freeze one meal that is not a project. Tell one friend the truth. Put your own prescription refill on the same day as your child's. If a therapist is available to you, use them. Caregiver groups help some people and drain others. You are allowed to leave a group that trades only horror." },
-      { type: "p", text: "The family this site is named for is the people who will take a shift. Post the practical ask on [the Table](/community/) if you want, with no photo of a child attached. Or call the person who already loves you and say the sentence out loud: I need help on Thursday." },
+      { type: "p", text: "This table is made of the people who will take a shift. Post the practical ask on [the Table](/community/) if you want, with no photo of a child attached. Or call the person who already loves you and say the sentence out loud: I need help on Thursday." },
       { type: "note", text: "Not medical or mental health care. If you are in crisis, contact 988 or emergency services. I can't see your message in real time and can't send help to your house." },
     ],
     faq: [
