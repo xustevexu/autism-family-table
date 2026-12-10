@@ -67,7 +67,7 @@ export const texasLinks = [
     group: "School choice accounts",
     label: "Texas Education Freedom Accounts",
     href: "https://educationfreedom.texas.gov/",
-    note: "State education savings account program run by the Texas Comptroller, from Senate Bill 2. This site does not tell families whether to apply.",
+    note: "State education savings account program run by the Texas Comptroller, from Senate Bill 2. I don't tell families whether to apply.",
   },
   {
     group: "School choice accounts",

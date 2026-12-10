@@ -96,7 +96,7 @@ export const national = [
     id: "able-nrc",
     label: "ABLE National Resource Center",
     href: "https://www.ablenrc.org/",
-    note: "Compare state ABLE programs. This site does not rank them.",
+    note: "Compare state ABLE programs. I don't rank them.",
   },
   {
     id: "ssi",

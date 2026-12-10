@@ -215,7 +215,7 @@ export const articles = [
       { type: "p", text: "A spot on a list is not a finding that you are eligible. Eligibility is a later decision about disability, finances, and level of care. If someone online says a waiver is closed forever or open to anyone, check the official page before you celebrate or give up." },
       { type: "h2", text: "What this is not" },
       { type: "p", text: "It is not a reason to post your child's medical records in a Facebook group to ask if you sound eligible. It is not a reason to pay a stranger who promises to get you to the top. Keep your confirmation. Help the next family find the official door. That is the whole mafia." },
-      { type: "note", text: "Not legal or benefits advice. Waiver rules, names, and wait times change. The agency that runs the list is the authority. Autism Mafia only points at public pages." },
+      { type: "note", text: "Not legal or benefits advice. Waiver rules, names, and wait times change. The agency that runs the list is the authority. I only point you to public pages." },
     ],
     faq: [
       { q: "Does joining an interest list mean we will get services?", a: "No. It means you asked to be considered when a spot is offered. The state still has to decide eligibility, and funding limits how many people are offered a spot." },
@@ -243,8 +243,8 @@ export const articles = [
       { type: "p", text: "That last one is a crisis, not a character issue. In the United States, call or text 988. If someone is in immediate danger, call 911. Tell the dispatcher if the autistic person will be safer with a quiet approach and a familiar voice. The [crisis page](/crisis/) stays one tap away on this site for the same reason." },
       { type: "h2", text: "A small system that survives a bad week" },
       { type: "p", text: "Write the backup plan on the [checklists page](/checklists/) while you are well enough to write. Freeze one meal that is not a project. Tell one friend the truth. Put your own prescription refill on the same day as your child's. If a therapist is available to you, use them. Caregiver groups help some people and drain others. You are allowed to leave a group that trades only horror." },
-      { type: "p", text: "The family this site is named for is not a gang. It is the people who will take a shift. Post the practical ask on [the Table](/community/) if you want, with no photo of a child attached. Or call the person who already loves you and say the sentence out loud: I need help on Thursday." },
-      { type: "note", text: "Not medical or mental health care. If you are in crisis, contact 988 or emergency services. Autism Mafia cannot see your message in real time and cannot send help to your house." },
+      { type: "p", text: "The family this site is named for is the people who will take a shift. Post the practical ask on [the Table](/community/) if you want, with no photo of a child attached. Or call the person who already loves you and say the sentence out loud: I need help on Thursday." },
+      { type: "note", text: "Not medical or mental health care. If you are in crisis, contact 988 or emergency services. I can't see your message in real time and can't send help to your house." },
     ],
     faq: [
       { q: "What is respite?", a: "A break for the main caregiver while someone else supports the person with a disability. It might be a few hours. Some waiver programs fund it. Many families also arrange it informally." },

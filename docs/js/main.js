@@ -117,7 +117,7 @@
           message: message
         }, false).then(function () {
           contactForm.reset();
-          status.textContent = "Thank you. Your message was sent. Only the people who run Autism Mafia can read it.";
+          status.textContent = "Thank you. Your message was sent. Only I, Stephen, can read it.";
         }).catch(function (err) {
           status.textContent = err.message + " You can also copy the note and keep it.";
         }).then(function () { sendButton.disabled = false; });

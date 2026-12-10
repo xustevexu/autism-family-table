@@ -2,7 +2,7 @@
 
 A free, static website for families living with autism. Stephen Babcock, a Texas dad, asked for a place where families help their own: a community table, a job board, a directory of businesses owned by autism families, a guide for every state, and a plain path for people who just got the news. The site is dedicated to his son Luke. Luke's private life stays off the site.
 
-The name means loyalty. It does not mean a criminal organization. The About page says that out loud.
+The name means family: we help our own. The About page explains it.
 
 This is general information and neighbor-to-neighbor support. It is not medical, legal, educational, or financial advice, and it is not a crisis service. In the United States, call or text 988 if you are in crisis. Call 911 if danger is immediate.
 

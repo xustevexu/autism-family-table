@@ -222,7 +222,7 @@ function layout({ pagePath, title, description, main, crumbs, scripts = [], grap
 </head>
 <body ${bodyAttrs}${backendAttrs} data-contact-email="${esc(config.contactEmail || "")}">
 <a class="skip" href="#main">Skip to content</a>
-<div class="crisis-bar"><p>If you or someone with you is in crisis, call or text <a href="https://988lifeline.org/">988</a>. If danger is immediate, call 911. This site cannot send help.</p></div>
+<div class="crisis-bar"><p>If you or someone with you is in crisis, call or text <a href="https://988lifeline.org/">988</a>. If danger is immediate, call 911. I can't send help.</p></div>
 <header class="site-header">
 <a class="brand" href="${esc(pageHref(""))}">
 <img src="${esc(asset("assets/mark.svg"))}" width="48" height="48" alt="">
@@ -263,11 +263,12 @@ ${main}
 <li><a href="${esc(pageHref("crisis"))}">Crisis help</a></li>
 <li><a href="${esc(pageHref("contact"))}">Contact</a></li>
 <li><a href="${esc(pageHref("privacy"))}">Privacy</a></li>
+<li><a href="${esc(pageHref(WHO_I_AM))}">Who I am and who I'm not</a></li>
 <li><a href="${esc(pageHref("search"))}">Search</a></li>
 </ul></section>
 </div>
 <div class="wrap legal">
-<p>Autism Mafia shares general information and neighbor-to-neighbor support. It is not medical, legal, educational, or financial advice, and it is not a crisis service. Dedicated to Luke.</p>
+<p>Autism Mafia was made by Stephen, a dad, not a doctor or a lawyer. It's general information and neighbor-to-neighbor support, not medical, legal, educational, or financial advice. Please talk to a doctor, a lawyer, and your child's school or IEP team about your own situation. Posts by other people aren't checked or endorsed. <a href="${esc(pageHref(WHO_I_AM))}">Who I am and who I'm not</a></p>
 <p>© 2026 Autism Mafia. Built for families like Stephen Babcock's.</p>
 </div>
 </footer>
@@ -279,6 +280,18 @@ ${scriptTags}
 /** Honeypot field for the no-account spam check. People never see it. */
 function trap(id) {
   return `<div class="trap" aria-hidden="true"><label for="${id}">Leave this box empty</label><input id="${id}" name="website_confirm" type="text" tabindex="-1" autocomplete="off" data-trap></div>`;
+}
+
+const WHO_I_AM = "who-i-am";
+
+/** Short personal note shown near the top of information pages. */
+function stephenNote() {
+  return `<aside class="note stephen-note"><p><strong>Note from Stephen:</strong> I'm a dad, not a doctor or a lawyer. This page is general information that may be out of date. Please check with a doctor, a lawyer, or your child's school or IEP team before you rely on it. <a href="${esc(pageHref(WHO_I_AM))}">Who I am and who I'm not</a></p></aside>`;
+}
+
+/** Note shown above the community, job, and business posting forms. */
+function userPostsNote() {
+  return `<aside class="note user-posts-note"><p>Posts, job openings, and business listings here are written by other families, not by Stephen. They're not checked or endorsed, and they aren't advice. Please use your own judgment and talk to the right professionals about your situation.</p></aside>`;
 }
 
 function emit(pagePath, opts) {
@@ -351,18 +364,19 @@ function homePage() {
   const main = `<div class="wrap hero">
 <div>
 <p class="kicker">The family table</p>
-<h1>Born into it. Here for each other.</h1>
-<p class="lede">Autism Mafia is the table Stephen Babcock wanted for parents, autistic people, siblings, and the friends who stay. Jobs, family businesses, a guide for every state, and a place to talk. Loyalty, without the secrecy.</p>
+<h1>Welcome to the table. Here for each other.</h1>
+<p class="lede">Autism Mafia is the table I wanted for parents, autistic people, siblings, and the friends who stay. Jobs, family businesses, a guide for every state, and a place to talk. Here for each other, out in the open.</p>
 <div class="hero-actions"><a class="button" href="${esc(pageHref("community"))}">Pull up a chair</a><a class="button button-ghost" href="${esc(pageHref("newcomer"))}">I'm new here</a></div>
 </div>
 <div class="hero-seal"><img src="${esc(asset("assets/seal.svg") + "?v=3")}" width="280" height="280" alt="Autism Mafia seal. The mark says we help our own."></div>
 </div>
 <div class="wrap">
+<aside class="note quick-word"><p class="kicker">A quick word from Stephen</p><p>I'm Stephen, a dad, not a doctor or a lawyer. I built this free site for families like mine. Nothing here is medical, legal, or professional advice, so please see a doctor, a lawyer, and your child's school or IEP team about your own situation. <a href="${esc(pageHref(WHO_I_AM))}">Read who I am and who I'm not</a></p></aside>
 <h2>What the family keeps</h2>
 <ul class="doors">
 <li><a class="door" href="${esc(pageHref("community"))}"><span class="door-kicker">The Table</span><h3>Community</h3><p>Ask for practical help. Keep children's full names, photos, and records off the board.</p></a></li>
 <li><a class="door" href="${esc(pageHref("jobs"))}"><span class="door-kicker">Openings</span><h3>Jobs</h3><p>Share a real opening with the family. No fees to apply. No invented employers.</p></a></li>
-<li><a class="door" href="${esc(pageHref("directory"))}"><span class="door-kicker">The Roll</span><h3>Businesses</h3><p>A directory of businesses owned by autism families, added by the families themselves.</p></a></li>
+<li><a class="door" href="${esc(pageHref("directory"))}"><span class="door-kicker">Family list</span><h3>Businesses</h3><p>A directory of businesses owned by autism families, added by the families themselves.</p></a></li>
 <li><a class="door" href="${esc(pageHref("resources"))}"><span class="door-kicker">Briefings</span><h3>State guides</h3><p>Early intervention phones and official doors for all 50 states and the District of Columbia.</p></a></li>
 </ul>
 <section class="band"><h2>If the word autism just landed in your house</h2><p>You do not have to learn the whole system tonight. Start with one call, one folder, and one person who can sit with you. The newcomer guide is that first week, written in order.</p><p><a href="${esc(pageHref("newcomer"))}">Read the newcomer guide</a></p></section>
@@ -372,7 +386,7 @@ function homePage() {
 <li><a class="card" href="${esc(pageHref("tools/emergency-card"))}"><h3>Emergency card</h3><p>A one-page card for nonspeaking kids. It never leaves your browser except to your printer.</p></a></li>
 <li><a class="card" href="${esc(pageHref("finances"))}"><h3>Money, carefully</h3><p>ABLE accounts, trusts, and SSI, with the disclaimer up front and the official links under it.</p></a></li>
 </ul></section>
-<aside class="dedication"><p class="kicker">For Luke</p><h2>A dad built this for families like his</h2><p>Stephen Babcock is a Texas father. His son Luke is profoundly autistic and non-verbal. This site is dedicated to Luke. His private life stays private. The welcome is for every family that knows this road.</p><p><a href="${esc(pageHref("about"))}">Read the story of the name</a></p></aside>
+<aside class="dedication"><p class="kicker">For Luke</p><h2>A dad built this for families like his</h2><p>I'm Stephen, a Texas dad. My son Luke is profoundly autistic and non-verbal. I dedicated this site to Luke. His private life stays private. The welcome is for every family that knows this road.</p><p><a href="${esc(pageHref("about"))}">Read the story of the name</a></p></aside>
 </div>`;
   emit("", {
     title: "Autism Mafia | Support for autism families",
@@ -382,13 +396,36 @@ function homePage() {
   });
 }
 
+function whoIAmPage() {
+  const main = `<div class="wrap page-intro prose"><p class="kicker">Please read</p><h1>Please read: who I am and who I'm not</h1>
+<p>Hi, I'm Stephen. I'm a dad, not a doctor and not a lawyer.</p>
+<p>My son Luke is profoundly autistic and non-verbal. When autism became part of our lives, I felt how lonely and confusing the first weeks can be. I built Autism Mafia because I wanted families like mine to have a place to find practical help and each other. I'm just a guy who found himself in this situation and is trying to be helpful.</p>
+<p>I'm not a doctor, a nurse, a therapist, a lawyer, a benefits specialist, a teacher, or any other kind of professional. Nothing on this site is medical, legal, educational, financial, or benefits advice. It's general information and neighbor-to-neighbor support from one family. Some of it may be wrong or out of date.</p>
+<p>Please talk to a doctor about anything medical. Please talk to a lawyer about anything legal. For school, please talk to your child's school and IEP team. For benefits and money, please talk to a qualified benefits planner or attorney. Your state's parent center and protection and advocacy agency can also help, and they're free to families. Please check with the right professional before you make any decision based on something you read here. Using this site doesn't create a doctor-patient, attorney-client, or any other professional relationship between us.</p>
+<p>You use this site at your own risk.</p>
+<p>Posts on the Family Table, the job board, and the business directory are written by other people. I don't write them, check them, or endorse them, and they're not my advice.</p>
+<aside class="note"><p>If you or someone with you is in crisis, call or text <a href="https://988lifeline.org/" rel="noopener noreferrer">988</a>. If danger is immediate, call 911. I can't send help.</p></aside>
+<h2>Why "Autism Mafia"?</h2>
+<p>I chose the name for one reason: family. Families look after their own, and nobody new gets left standing outside. That's all it means here.</p>
+<p>Thank you for being here. You're not alone in this.</p>
+<p class="signature">Stephen</p>
+<p><a href="${esc(pageHref("about"))}">More about me and why I built this</a></p>
+</div>`;
+  emit(WHO_I_AM, {
+    title: "Please read: who I am and who I'm not",
+    description: "A personal note from Stephen, a dad who built Autism Mafia. He is not a doctor or a lawyer. Please see a doctor, a lawyer, and your child's school or IEP team about your own situation.",
+    crumbs: [{ name: "Home", path: "" }, { name: "Who I am and who I'm not", path: WHO_I_AM }],
+    main,
+  });
+}
+
 function aboutPage() {
   const main = `<div class="wrap page-intro prose"><p class="kicker">About</p><h1>We help our own</h1>
-<p>Autism Mafia started as a sentence from a Texas dad. Stephen Babcock wanted a place where families with autistic children could get support from other people in the same life. If there was a job, the family would pass it along. If a family owned a business, the rest of us could show up for it. There would be a guide for each state, and a plain explanation for the people who just got the news.</p>
-<p>This website is that place. It is free to use. It does not sell a program, a cure, or a membership.</p>
-<h2>Why the name</h2>
-<p>Mafia is a loaded word. We are using the part that means family: you look after your own, you do not leave a new person standing outside, and help moves sideways, from one house to another. We are not a criminal group, a secret society, or a club that checks your paperwork at the door. If autism is part of your life, you are in. You were born into it, or you loved your way into it, or you work the night shift of it. Same table.</p>
-<h2>The family understanding</h2>
+<p>I'm Stephen, a Texas dad. I started Autism Mafia because I wanted a place where families with autistic children could get support from other people in the same life. If there was a job, the family would pass it along. If a family owned a business, the rest of us could show up for it. There would be a guide for each state, and a plain explanation for the people who just got the news.</p>
+<p>This website is that place. It's free to use. I don't sell a program, a cure, or a membership.</p>
+<h2>Why "Autism Mafia"?</h2>
+<p>I chose the name for one reason: family. Families look after their own, and nobody new gets left standing outside. That's all it means here. Help moves sideways, from one house to another, and nobody checks your paperwork at the door. If autism is part of your life, you are in. Whether you are autistic yourself, or you love someone who is, or you work alongside families every day, there is a seat for you. Same table.</p>
+<h2>How we look after each other</h2>
 <ol>
 <li>We show up with something useful: a phone number, a ride, a shift, a straight answer.</li>
 <li>We keep each other's children safe, including their privacy. No full names, no photos, no medical records on the public board.</li>
@@ -397,14 +434,14 @@ function aboutPage() {
 <li>We ask for help before we break.</li>
 </ol>
 <h2>Dedicated to Luke</h2>
-<p>Stephen's son Luke is profoundly autistic and non-verbal. The site is dedicated to him. That is the whole public sentence about Luke, on purpose. Families here already know that a child is not a story to spend. Honor him by helping the next house.</p>
+<p>My son Luke is profoundly autistic and non-verbal. I dedicated this site to him. That is the whole public sentence about Luke, on purpose. Families here already know that a child is not a story to spend. Honor him by helping the next house.</p>
 <h2>Language</h2>
 <p>Some of us say autistic person. Some of us say person with autism. Both are welcome. When a specific person has a preference, use it. Nonspeaking and nonverbal both appear in real life. Neither one means not thinking.</p>
-<aside class="note"><p>Autism Mafia is not a hospital, a school, a law firm, a benefits agency, or a crisis line. Read the <a href="${esc(pageHref("crisis"))}">crisis page</a> if you need help tonight.</p></aside>
+<aside class="note"><p>Hi, I'm Stephen. I'm a dad, not a doctor and not a lawyer. I'm not a hospital, a school, a law firm, a benefits agency, or a crisis line. Please read <a href="${esc(pageHref(WHO_I_AM))}">who I am and who I'm not</a>. If you need help tonight, the <a href="${esc(pageHref("crisis"))}">crisis page</a> has the numbers to call.</p></aside>
 </div>`;
   emit("about", {
     title: "About Autism Mafia",
-    description: "Autism Mafia was started by Texas dad Stephen Babcock and is dedicated to his son Luke. The name means family loyalty: we help our own.",
+    description: "Autism Mafia was started by Texas dad Stephen Babcock and is dedicated to his son Luke. The name means family: we help our own.",
     crumbs: [{ name: "Home", path: "" }, { name: "About", path: "about" }],
     main,
   });
@@ -432,10 +469,10 @@ function guidelinesPage() {
 <p>Do not wait for a reply. Call or text <a href="https://988lifeline.org/" rel="noopener noreferrer">988</a>. Call 911 if someone is in immediate danger. This board is not watched in real time.</p>
 <h2>How moderation works</h2>
 ${SHARED
-    ? `<p>Posts, replies, jobs, and listings are shared with every visitor as soon as they are written. The people who run Autism Mafia take down anything that breaks these rules: child privacy, money asks, cure claims, or cruelty. There is no paid moderator watching around the clock, so use the <a href="${esc(pageHref("contact"))}">contact form</a> to report a post that should come down.</p>`
-    : `<p>For now, posts you write stay on your own phone or computer, so nobody else sees them yet. The welcome notes are written by the site. When shared posting opens, the people who run Autism Mafia will take down anything that breaks these rules: child privacy, money asks, cure claims, or cruelty.</p>`}
+    ? `<p>Posts, replies, jobs, and listings are shared with every visitor as soon as they are written. I take down anything that breaks these rules: child privacy, money asks, cure claims, or cruelty. There is no paid moderator watching around the clock, so use the <a href="${esc(pageHref("contact"))}">contact form</a> to report a post that should come down.</p>`
+    : `<p>For now, posts you write stay on your own phone or computer, so nobody else sees them yet. I wrote the welcome notes. When shared posting opens, I will take down anything that breaks these rules: child privacy, money asks, cure claims, or cruelty.</p>`}
 <p>The Hide button removes a post from your own screen only.</p>
-<p>The site does not collect accounts or passwords. Do not invent a back door by asking another parent for theirs.</p>
+<p>I don't collect accounts or passwords. Do not invent a back door by asking another parent for theirs.</p>
 </div>`;
   emit("community/guidelines", {
     title: "Community guidelines",
@@ -446,13 +483,14 @@ ${SHARED
 }
 
 function communityPage() {
-  const seedHtml = seedPosts.map((post) => `<article class="post"><p class="meta"><span class="badge badge-shared">From the site</span> ${esc(post.author)}</p><h3>${esc(post.title)}</h3>${post.body.split(/\n{2,}/).map((para) => `<p>${esc(para)}</p>`).join("")}</article>`).join("");
+  const seedHtml = seedPosts.map((post) => `<article class="post"><p class="meta"><span class="badge badge-shared">From Stephen</span> ${esc(post.author)}</p><h3>${esc(post.title)}</h3>${post.body.split(/\n{2,}/).map((para) => `<p>${esc(para)}</p>`).join("")}</article>`).join("");
   const main = `<div class="wrap page-intro"><p class="kicker">The Table</p><h1>Community</h1>
 <p class="lede">A place to ask for a script, a ride, a job lead, or the name of the office that answers the phone. Not a place to publish a child.</p>
 <aside class="limit-box">${SHARED
     ? `<p><strong>How posting works.</strong> Posts and replies you share here can be read by every visitor, on any phone or computer. No account is needed. Use a nickname, and write as if a stranger will read it, because one will.</p>`
-    : `<p><strong>How posting works.</strong> For now, posts and replies you write stay on this phone or computer. Other families cannot see them yet. The welcome notes below are part of the site, so everyone sees those.</p>`}
+    : `<p><strong>How posting works.</strong> For now, posts and replies you write stay on this phone or computer. Other families cannot see them yet. I wrote the welcome notes below, so everyone sees those.</p>`}
 <p>Read the <a href="${esc(pageHref("community/guidelines"))}">guidelines</a> before you write.</p></aside>
+${userPostsNote()}
 <form id="post-form" class="form-card no-print">
 <h2>Write a post</h2>
 <div class="form-row">
@@ -505,7 +543,7 @@ ${trap("post-website-confirm")}
 
 function jobsPage() {
   const main = `<div class="wrap page-intro"><p class="kicker">Openings</p><h1>Jobs for the family</h1>
-<p class="lede">When there is an opening, we pass it to our own. Real jobs only. The board starts empty because made-up employers would be a lie.</p>
+<p class="lede">When there is an opening, families pass it along to each other. Real jobs only. The board starts empty because made-up employers would be a lie.</p>
 <aside class="limit-box">${SHARED
     ? `<p>A job you share here can be read by every visitor right away and shows a "Family list" badge. No account is needed. Only post contact details you are willing to make public.</p>`
     : `<p>For now, a job you add stays on this phone or computer and shows an "Only on this device" badge. Other families cannot see it yet.</p>`}</aside>
@@ -518,6 +556,7 @@ function jobsPage() {
 </select></div>
 </div>
 <div id="listing-list"></div>
+${userPostsNote()}
 <form id="listing-form" class="form-card">
 <h2>Share an opening</h2>
 <div class="form-row">
@@ -551,7 +590,7 @@ ${trap("job-website-confirm")}
   ];
   emit("jobs", {
     title: "Job board",
-    description: "A job board for autism families. Post a real opening, find work that fits, and pass leads to our own. No fees, no invented employers.",
+    description: "A job board for autism families. Post a real opening, find work that fits, and pass leads along to other families. No fees, no invented employers.",
     crumbs: [{ name: "Home", path: "" }, { name: "Jobs", path: "jobs" }],
     scripts: ["js/backend.js", "js/boards.js"],
     bodyAttrs: `data-board="jobs" data-shared="${esc(asset("data/jobs.json"))}"`,
@@ -561,8 +600,8 @@ ${trap("job-website-confirm")}
 }
 
 function directoryPage() {
-  const main = `<div class="wrap page-intro"><p class="kicker">The Roll</p><h1>Businesses owned by autism families</h1>
-<p class="lede">Hire the family. Eat at the family place. Call the family electrician. Listings are self-submitted by people who say an autistic person owns the business or helps run it. Autism Mafia does not verify ownership and does not certify quality.</p>
+  const main = `<div class="wrap page-intro"><p class="kicker">Family list</p><h1>Businesses owned by autism families</h1>
+<p class="lede">Hire the family. Eat at the family place. Call the family electrician. Listings are self-submitted by people who say an autistic person owns the business or helps run it. I don't verify ownership and I don't certify quality.</p>
 <aside class="limit-box"><p>There is no starter list of pretend shops. ${SHARED ? "A business you add here can be read by every visitor right away." : "For now, a business you add stays on this phone or computer. Other families cannot see it yet."} Do not claim a business is family-owned unless you know that it is.</p></aside>
 <div class="filters">
 <div class="field-grow"><label for="filter-query">Search</label><input id="filter-query" type="search"></div>
@@ -573,6 +612,7 @@ function directoryPage() {
 </select></div>
 </div>
 <div id="listing-list"></div>
+${userPostsNote()}
 <form id="listing-form" class="form-card">
 <h2>Add a family business</h2>
 <div class="form-row">
@@ -592,7 +632,7 @@ function directoryPage() {
 </div>
 <div class="field"><label for="biz-body">What you do</label><textarea id="biz-body" name="body" maxlength="2000" required></textarea></div>
 <div class="field"><label for="biz-contact">How a customer should start</label><input id="biz-contact" name="contact" maxlength="160"></div>
-<label class="check"><input name="honest" type="checkbox" required><span>An autistic person owns this business or helps run it, or I am that person. I will not claim this business cures autism. I will not post a child's full name, photo, or home address. I understand a shared listing is public, and that Autism Mafia does not check my claim.</span></label>
+<label class="check"><input name="honest" type="checkbox" required><span>An autistic person owns this business or helps run it, or I am that person. I will not claim this business cures autism. I will not post a child's full name, photo, or home address. I understand a shared listing is public, and that Stephen doesn't check my claim.</span></label>
 ${trap("biz-website-confirm")}
 <p id="listing-errors" class="errors" role="alert"></p>
 <button class="primary" type="submit">${SHARED ? "Share listing" : "Save listing on this device"}</button>
@@ -611,8 +651,9 @@ ${trap("biz-website-confirm")}
 function resourcesPage() {
   const cards = states.map((state) => `<li data-name="${esc((state.name + " " + state.abbr).toLowerCase())}"><a class="state-card" href="${esc(pageHref("resources/" + state.slug))}"><h2>${esc(state.name)}</h2><p>${esc(state.eiProgram)}</p></a></li>`).join("");
   const main = `<div class="wrap page-intro"><p class="kicker">Briefings</p><h1>State-by-state guides</h1>
+${stephenNote()}
 <p class="lede">Fifty states and the District of Columbia. Each page names the early intervention program, the public phone from CDC, and the official website from the ECTA Center, then points you to parent centers, protection and advocacy, vocational rehabilitation, and Medicaid waivers.</p>
-<aside class="note"><p>Phones: CDC Learn the Signs. Act Early., reviewed ${esc(eiSources.cdcReviewed)}. Websites: ECTA Center Part C list, current as of ${esc(eiSources.ectaCurrent)}. Agencies move pages. If a link fails, start from the <a href="${esc(eiSources.cdc)}" rel="noopener noreferrer">CDC list</a> or the <a href="${esc(eiSources.ecta)}" rel="noopener noreferrer">ECTA list</a>. Texas is written out further because the family who started this site lives there.</p></aside>
+<aside class="note"><p>Phones: CDC Learn the Signs. Act Early., reviewed ${esc(eiSources.cdcReviewed)}. Websites: ECTA Center Part C list, current as of ${esc(eiSources.ectaCurrent)}. Agencies move pages. If a link fails, start from the <a href="${esc(eiSources.cdc)}" rel="noopener noreferrer">CDC list</a> or the <a href="${esc(eiSources.ecta)}" rel="noopener noreferrer">ECTA list</a>. Texas is written out further because my family lives there.</p></aside>
 <h2>What to do first</h2>
 <div class="age-picks">
 <button type="button" data-age="age-under-3" aria-pressed="true">Under age 3</button>
@@ -649,10 +690,11 @@ function statePage(state) {
       const items = texasLinks.filter((item) => item.group === group);
       return `<h3>${esc(group)}</h3>${linkList(items)}`;
     }).join("");
-    texas += `<h3>Waiver names you will hear</h3><p>CLASS, HCS, TxHmL, DBMD, MDCP, and YES are real Texas Medicaid waiver programs. They are not the same benefit. A name on an interest list is not an approval, and waits can be long. For intellectual and developmental disability waivers, start with your local LIDDA. Confirm the current rule on the HHS pages above before you plan a year around a rumor.</p><p>You can also dial 211 from most phones for local health and human service referrals. The old 211texas.org address was not responding when this page was built, so it is not linked. Confirm whatever 211 tells you on an official site.</p><p>Texas Education Freedom Accounts are a state education savings account program run by the Comptroller. Whether a family should apply is a decision about school, disability services, and money. This site does not make that decision. The official pages are in the list above, including TEA's letter about IEPs.</p>`;
+    texas += `<h3>Waiver names you will hear</h3><p>CLASS, HCS, TxHmL, DBMD, MDCP, and YES are real Texas Medicaid waiver programs. They are not the same benefit. A name on an interest list is not an approval, and waits can be long. For intellectual and developmental disability waivers, start with your local LIDDA. Confirm the current rule on the HHS pages above before you plan a year around a rumor.</p><p>You can also dial 211 from most phones for local health and human service referrals. The old 211texas.org address was not responding when this page was built, so it is not linked. Confirm whatever 211 tells you on an official site.</p><p>Texas Education Freedom Accounts are a state education savings account program run by the Comptroller. Whether a family should apply is a decision about school, disability services, and money. I can't make that decision for you. The official pages are in the list above, including TEA's letter about IEPs.</p>`;
   }
   const main = `<div class="wrap page-intro prose"><p class="kicker">${esc(state.name)} briefing</p><h1>${esc(state.name)} family briefing</h1>
 <p class="lede">${esc(state.eiProgram)} is the early intervention program ${esc(state.name)} families call for a child under age 3. The phone below is the public contact CDC listed. The website is the one the ECTA Center listed for the lead agency.</p>
+${stephenNote()}
 <aside class="note"><p><strong>Call ${phone}</strong>${state.eiPhoneNote ? " " + esc(state.eiPhoneNote) : ""}</p><p><a href="${esc(state.eiWebsite)}" rel="noopener noreferrer">Official early intervention website</a></p><p>Phone source: <a href="${esc(eiSources.cdc)}" rel="noopener noreferrer">CDC</a>, reviewed ${esc(eiSources.cdcReviewed)}. Website source: <a href="${esc(eiSources.ecta)}" rel="noopener noreferrer">ECTA Center</a>, list current as of ${esc(eiSources.ectaCurrent)}. If a number or page has moved, use those two lists. Do not pay a stranger for a "secret" number.</p></aside>
 <p class="no-print"><button class="secondary js-print" type="button">Print this briefing</button></p>
 <h2>If the person is under 3</h2>
@@ -675,7 +717,7 @@ ${texas}
 <p>Date, name, what they said, what you asked. Put it in the <a href="${esc(pageHref("checklists"))}">binder checklist</a>. If you need the words for the first week, use the <a href="${esc(pageHref("newcomer"))}">newcomer guide</a>.</p>
 <h2>Questions</h2>
 <div class="faq">${faq.map((item) => `<article><h3>${esc(item.q)}</h3><p>${esc(item.a)}</p></article>`).join("")}</div>
-<aside class="note"><p>This page is general information, not legal, medical, or benefits advice. Eligibility rules belong to the agency.</p></aside>
+<aside class="note"><p>This page is general information, not legal, medical, or benefits advice. Eligibility rules belong to the agency. Please check with a doctor, a lawyer, or your child's school or IEP team before you rely on it.</p></aside>
 </div>`;
   emit("resources/" + state.slug, {
     title: `${state.name} autism resources`,
@@ -693,6 +735,7 @@ function newcomerPage() {
     { q: "Where is the first phone number?", a: "Open your state guide. The early intervention phone is at the top, with the date it was checked." },
   ];
   const main = `<div class="wrap page-intro prose"><p class="kicker">New here</p><h1>You do not have to learn all of this tonight</h1>
+${stephenNote()}
 <p class="lede">A diagnosis, or a strong suspicion, is a lot of paper and a lot of feeling. This is a path for the first stretch. Skip around if you are past the beginning. Come back when a new age shows up.</p>
 <h2>A path for the first month</h2>
 <ol>
@@ -737,6 +780,7 @@ function newcomerPage() {
 function libraryPage() {
   const cards = articles.map((article) => `<li><a class="article-card" href="${esc(pageHref("library/" + article.slug))}"><span class="meta">${esc(article.kicker)} · ${esc(article.date)}</span><h2>${esc(article.title)}</h2><p>${esc(article.description)}</p></a></li>`).join("");
   const main = `<div class="wrap page-intro"><p class="kicker">The library</p><h1>Articles for the long middle</h1>
+${stephenNote()}
 <p class="lede">Original pieces for families. Not copied from an agency, and not a substitute for one. When a fact belongs to a law or a program, the article links to the office that owns it.</p>
 <ul class="article-grid">${cards}</ul></div>`;
   emit("library", {
@@ -753,6 +797,7 @@ function articlePage(article) {
   const faq = article.faq || [];
   const main = `<div class="wrap page-intro prose"><p class="kicker">${esc(article.kicker)}</p><h1>${esc(article.title)}</h1>
 <p class="meta">${esc(article.date)} · ${minutes} minute read · Autism Mafia</p>
+${stephenNote()}
 ${blocks(article.sections)}
 ${faq.length ? `<h2>Questions</h2><div class="faq">${faq.map((item) => `<article><h3>${esc(item.q)}</h3><p>${inline(item.a)}</p></article>`).join("")}</div>` : ""}
 <p><a href="${esc(pageHref("library"))}">Back to the library</a></p>
@@ -790,6 +835,7 @@ function glossaryPage() {
   const jump = `<ul class="letters">${keys.map((letter) => `<li><a href="#letter-${letter.toLowerCase()}">${letter}</a></li>`).join("")}</ul>`;
   const body = keys.map((letter) => `<section class="letter-block" id="letter-${letter.toLowerCase()}"><h2>${letter}</h2>${letters[letter].map((entry) => `<article class="glossary-term" id="${esc(entry.term.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}"><h3>${esc(entry.term)}</h3>${entry.aka ? `<p class="aka">${esc(entry.aka)}</p>` : ""}<p>${esc(entry.definition)}</p></article>`).join("")}</section>`).join("");
   const main = `<div class="wrap page-intro"><p class="kicker">Tools</p><h1>Glossary</h1>
+${stephenNote()}
 <p class="lede">The initials in the mail, in plain language. Definitions here are starting points. Your state's rule can be narrower than the everyday word.</p>
 <div class="field" style="max-width:420px"><label for="glossary-q">Search the glossary</label><input id="glossary-q" type="search"></div>
 ${jump}
@@ -806,6 +852,7 @@ ${jump}
 
 function toolsPage() {
   const main = `<div class="wrap page-intro"><p class="kicker">The kit</p><h1>Family tools</h1>
+${stephenNote()}
 <p class="lede">Paper you can use this week. Checklists and the emergency card stay on your device. Nothing in this kit asks for a password or a government ID.</p>
 <ul class="card-grid">
 <li><a class="card" href="${esc(pageHref("checklists"))}"><h2>Checklists</h2><p>Binder, ARD or IEP meeting, transition, emergency bag, and a backup caregiver plan. Checkboxes save in this browser.</p></a></li>
@@ -828,6 +875,7 @@ function toolsPage() {
 function checklistsPage() {
   const sections = checklists.map((list) => `<section><h2>${esc(list.title)}</h2><p>${esc(list.intro)}</p><ul class="check-list">${list.items.map((item, index) => `<li><label><input type="checkbox" data-check="${esc(list.id + ":" + index)}"><span>${esc(item)}</span></label></li>`).join("")}</ul></section>`).join("");
   const main = `<div class="wrap page-intro"><p class="kicker">The kit</p><h1>Checklists you can print</h1>
+${stephenNote()}
 <p class="lede">Tick a box and this browser remembers it. Clearing the browser clears the ticks. Printing uses your printer, not our server. There is no account.</p>
 <p class="no-print"><button class="secondary js-print" type="button">Print checklists</button> <button class="secondary" id="clear-checks" type="button">Clear saved checks</button></p>
 <div class="prose">${sections}</div>
@@ -859,7 +907,8 @@ function emergencyPage() {
   const inputs = fields.map(([id, label, hint]) => `<div class="field"><label for="card-${id}">${esc(label)}</label><textarea id="card-${id}" maxlength="400"></textarea>${hint ? `<p class="fine">${esc(hint)}</p>` : ""}</div>`).join("");
   const outs = fields.map(([id, label]) => `<div><dt>${esc(label)}</dt><dd data-out="${id}">Not filled in</dd></div>`).join("");
   const main = `<div class="wrap page-intro"><p class="kicker">The kit</p><h1>Emergency card</h1>
-<p class="lede">For a nonspeaking or minimally speaking person, so the first stranger in a loud room knows how to help. The card is built in your browser. Save keeps it on this device. Print sends it to your printer. This site never receives it.</p>
+${stephenNote()}
+<p class="lede">For a nonspeaking or minimally speaking person, so the first stranger in a loud room knows how to help. The card is built in your browser. Save keeps it on this device. Print sends it to your printer. I never receive it.</p>
 <aside class="note"><p>Do not put a Social Security number, a full date of birth, or a home address on a card that might be photographed. Use a nickname. If you save the card, anyone who uses this browser profile can see it. Clear it on a shared computer.</p></aside>
 <div class="form-row">
 <form id="card-form" class="form-card no-print" style="flex:1 1 320px">${inputs}
@@ -887,7 +936,7 @@ function emergencyPage() {
 }
 
 function simplePage(pagePath, opts, bodyBlocks) {
-  const main = `<div class="wrap page-intro prose"><p class="kicker">${esc(opts.kicker)}</p><h1>${esc(opts.h1)}</h1>${blocks(bodyBlocks)}${opts.faq ? `<h2>Questions</h2><div class="faq">${opts.faq.map((item) => `<article><h3>${esc(item.q)}</h3><p>${inline(item.a)}</p></article>`).join("")}</div>` : ""}</div>`;
+  const main = `<div class="wrap page-intro prose"><p class="kicker">${esc(opts.kicker)}</p><h1>${esc(opts.h1)}</h1>${opts.skipNote ? "" : stephenNote()}${blocks(bodyBlocks)}${opts.faq ? `<h2>Questions</h2><div class="faq">${opts.faq.map((item) => `<article><h3>${esc(item.q)}</h3><p>${inline(item.a)}</p></article>`).join("")}</div>` : ""}</div>`;
   emit(pagePath, {
     title: opts.title,
     description: opts.description,
@@ -966,9 +1015,9 @@ function transitionPage() {
 
 function financesPage() {
   const faq = [
-    { q: "Who can open an ABLE account in 2026?", a: "SSA and the IRS say the blindness or disability must have begun before age 46, starting January 1, 2026. Before that, the age was 26. Other rules apply. Read the SSA ABLE spotlight. Autism Mafia does not decide eligibility." },
+    { q: "Who can open an ABLE account in 2026?", a: "SSA and the IRS say the blindness or disability must have begun before age 46, starting January 1, 2026. Before that, the age was 26. Other rules apply. Read the SSA ABLE spotlight. I can't decide eligibility for you." },
     { q: "Will a special needs trust protect SSI?", a: "Some trusts are built for that purpose and some are not. The wrong trust can cause harm. SSA explains trusts in a spotlight. A lawyer who does this work should draft the document." },
-    { q: "What is the SSI resource limit this year?", a: "Look it up on SSA.gov when you need the number. This site will not print a dollar figure that goes stale." },
+    { q: "What is the SSI resource limit this year?", a: "Look it up on SSA.gov when you need the number. I won't print a dollar figure that goes stale." },
   ];
   simplePage("finances", {
     kicker: "Money",
@@ -981,7 +1030,7 @@ function financesPage() {
     { type: "note", text: "This page is not financial, tax, or legal advice, and it is not a benefits decision. Dollar limits and program rules change. Read the agency page, then talk with a qualified advisor before you move money or sign a trust." },
     { type: "h2", text: "ABLE accounts" },
     { type: "p", text: "An ABLE account is a tax-advantaged savings account for an eligible person with a disability. The person is the owner. Money can be used for qualified disability expenses. SSA's [2026 ABLE spotlight](https://www.ssa.gov/ssi/spotlights/spot-able.html) says that, as of January 1, 2026, the disability must have begun before age 46. Before that date, the age was 26. The [IRS ABLE page](https://www.irs.gov/government-entities/federal-state-local-governments/able-accounts-tax-benefit-for-people-with-disabilities) says the same age change. A person may have only one ABLE account. SSA does not decide ABLE eligibility." },
-    { type: "p", text: "State programs differ in fees and investment choices. Compare them at the [ABLE National Resource Center](https://www.ablenrc.org/). This site does not rank programs and does not tell you how much to contribute. Contribution limits are in the IRS and program rules, not in a group chat." },
+    { type: "p", text: "State programs differ in fees and investment choices. Compare them at the [ABLE National Resource Center](https://www.ablenrc.org/). I don't rank programs and I don't tell you how much to contribute. Contribution limits are in the IRS and program rules, not in a group chat." },
     { type: "h2", text: "Special needs trusts" },
     { type: "p", text: "A special needs trust, sometimes called a supplemental needs trust, is a legal tool some families use so that money set aside for a disabled person does not automatically end SSI or Medicaid. There is more than one kind. The details decide whether it helps or hurts. Read SSA's [spotlight on trusts](https://www.ssa.gov/ssi/spotlights/spot-trusts.htm) so you can ask better questions, then hire a lawyer who drafts these for a living. The [Special Needs Alliance](https://www.specialneedsalliance.org/) is a nonprofit of lawyers in that field. Naming it is not a recommendation of any one member." },
     { type: "p", text: "In Texas, The Arc of Texas offers a master pooled trust and describes it on [its site](https://www.thearcoftexas.org/). A pooled trust is still a financial and legal product. Read the documents with an advisor. Do not treat this paragraph as an endorsement." },
@@ -995,7 +1044,7 @@ function financesPage() {
 function crisisPage() {
   const faq = [
     { q: "What number do I call in a mental health crisis in the United States?", a: "Call or text 988 to reach the 988 Suicide and Crisis Lifeline. If someone is in immediate danger, call 911." },
-    { q: "Can Autism Mafia respond to an emergency?", a: "No. The site is not monitored as a crisis service. Posts are not a way to get an ambulance." },
+    { q: "Can Stephen or Autism Mafia respond to an emergency?", a: "No. I don't monitor this site as a crisis service. Posts are not a way to get an ambulance." },
   ];
   simplePage("crisis", {
     kicker: "Care",
@@ -1010,8 +1059,8 @@ function crisisPage() {
     { type: "ul", items: ["Say they may not answer in speech.", "Ask for a calmer approach if you can: fewer sudden hands, a familiar person close, lights and noise lowered when that is possible.", "Hand over the printed emergency card if you have one.", "You can build that card on the [emergency card page](/tools/emergency-card/). Do it before the bad night, not during it."] },
     { type: "h2", text: "Caregivers count" },
     { type: "p", text: "If you are the one who is not safe, 988 is for you too. You do not have to be the strong one for the whole call. Tell them you care for a disabled person and what will happen in the house if you cannot. There is a longer note in [The caregiver is part of the plan](/library/caregiver/)." },
-    { type: "h2", text: "What this website will not do" },
-    { type: "p", text: "It will not see your post in time. It will not send a person to your address. It does not offer therapy. If you are outside the United States, use your local emergency number. 988 is a U.S. service." },
+    { type: "h2", text: "What I can't do from here" },
+    { type: "p", text: "I won't see your post in time. I can't send a person to your address. I don't offer therapy. If you are outside the United States, use your local emergency number. 988 is a U.S. service." },
     { type: "note", text: "If you are safe enough to read a guide later, the newcomer page and your state briefing will still be here in the morning." },
   ]);
 }
@@ -1019,7 +1068,7 @@ function crisisPage() {
 function contactPage() {
   const hasEmail = Boolean(config.contactEmail);
   const intro = SHARED
-    ? "Send a note to the people who run Autism Mafia. Only they can read it. Add your email if you would like a reply."
+    ? "Send a note to me, Stephen. Only I can read it. Add your email if you would like a reply."
     : `This form does not send messages yet. It writes your note into a box on this page so you can copy it and keep it.${hasEmail ? " You can also open it in your email app." : ""}`;
   const main = `<div class="wrap page-intro prose"><p class="kicker">Care</p><h1>Contact</h1>
 <p class="lede">${intro}</p>
@@ -1047,8 +1096,8 @@ ${SHARED ? "" : `<label for="contact-ready">Note, ready to copy. Not sent.</labe
   emit("contact", {
     title: "Contact",
     description: SHARED
-      ? "Send a note to the people who run Autism Mafia: a correction, a resource to add, or a post to report."
-      : "Write a note to the people who run Autism Mafia: a correction, a resource to add, or a question.",
+      ? "Send a note to Stephen: a correction, a resource to add, or a post to report."
+      : "Write a note to Stephen: a correction, a resource to add, or a question.",
     crumbs: [{ name: "Home", path: "" }, { name: "Contact", path: "contact" }],
     scripts: ["js/backend.js"],
     main,
@@ -1057,13 +1106,13 @@ ${SHARED ? "" : `<label for="contact-ready">Note, ready to copy. Not sent.</labe
 
 function privacyPage() {
   const main = `<div class="wrap page-intro prose"><p class="kicker">Care</p><h1>Privacy</h1>
-<p>Autism Mafia does not have user accounts or passwords. It does not ask for payment details, Social Security numbers, Medicaid numbers, or photos of children. Please do not put those in a post anyway. The forms try to stop Social Security numbers and long ID numbers before they are saved.</p>
+<p>I don't use user accounts or passwords on this site. I don't ask for payment details, Social Security numbers, Medicaid numbers, or photos of children. Please do not put those in a post anyway. The forms try to stop Social Security numbers and long ID numbers before they are saved.</p>
 ${SHARED ? `<h2>What other people can see</h2>
 <p>Pages, articles, and state guides are public, like any website. Community posts, replies, job openings, and business listings you share are public too: every visitor can read the nickname and the words you wrote. Read your own words as if a stranger will, because one will. You cannot edit or delete a shared post yourself. Use the <a href="${esc(pageHref("contact"))}">contact form</a> to ask for one to be taken down.</p>
 <h2>Where shared posts are kept</h2>
 <p>Shared posts, listings, and contact messages are stored with Supabase, a database service, under rules that let visitors read posts and add new ones but never change or delete anyone else's. Like any web service, it can see ordinary request details such as IP addresses.</p>
 <h2>What the contact form does</h2>
-<p>The contact form sends your name, the email you choose to give, the topic, and your message to the people who run Autism Mafia. Other visitors cannot read it. Leave the email box empty if you do not want a reply.</p>
+<p>The contact form sends your name, the email you choose to give, the topic, and your message to me, Stephen. Other visitors cannot read it. Leave the email box empty if you do not want a reply.</p>
 <h2>What stays on your device</h2>
 <ul>
 <li>Checklist ticks and the emergency card stay on your phone or computer, if you save them. They are never uploaded.</li>
@@ -1077,15 +1126,15 @@ ${SHARED ? `<h2>What other people can see</h2>
 <li>Clearing your browser's site data, using a private window, or switching devices removes those saved items.</li>
 </ul>
 <h2>What other people can see</h2>
-<p>Pages, articles, and state guides are public, like any website. The welcome notes on the community page are public because they are part of the site. Shared posting is not open yet, so other families cannot see the posts and listings you write. If that changes, this page will say so first.</p>
+<p>Pages, articles, and state guides are public, like any website. The welcome notes on the community page are public because I wrote them as part of the site. Shared posting is not open yet, so other families cannot see the posts and listings you write. If that changes, this page will say so first.</p>
 <h2>What the contact form does</h2>
 <p>The contact form does not send your message yet. It shows the text so you can copy it.</p>`}
 <h2>Hosting</h2>
-<p>The site is hosted on GitHub Pages, which can see ordinary server logs, such as IP addresses, the way any website host does. Autism Mafia does not add trackers, ads, or third-party analytics. Fonts are files on the site, not a call to a font service.</p>
+<p>The site is hosted on GitHub Pages, which can see ordinary server logs, such as IP addresses, the way any website host does. I don't add trackers, ads, or third-party analytics. Fonts are files on the site, not a call to a font service.</p>
 <h2>Children</h2>
 <p>Do not use this site to publish a child's identity. The emergency card is for your printer and your refrigerator, not for a feed. The guidelines are the house rule.</p>
 <h2>External links</h2>
-<p>State agencies, CDC, SSA, and the other offices we link to have their own privacy rules. Once you leave this site, you are on theirs. That is where applications and ID numbers belong, if they belong anywhere.</p>
+<p>State agencies, CDC, SSA, and the other offices I link to have their own privacy rules. Once you leave this site, you are on theirs. That is where applications and ID numbers belong, if they belong anywhere.</p>
 </div>`;
   emit("privacy", {
     title: "Privacy",
@@ -1199,6 +1248,7 @@ fs.mkdirSync(OUT, { recursive: true });
 copyStatic();
 homePage();
 aboutPage();
+whoIAmPage();
 guidelinesPage();
 communityPage();
 jobsPage();

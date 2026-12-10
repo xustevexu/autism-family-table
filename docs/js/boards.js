@@ -81,7 +81,7 @@
       var empty = el("div", "note");
       empty.appendChild(el("p", "", board === "jobs"
         ? (backend ? "No openings in this view yet. If you know of a real job, add it below and every family will see it." : "No openings in this view. If you know of a real job, add it below.")
-        : "No businesses in this view. Family-owned listings are added by families, not invented by the site. Add yours if it belongs here."));
+        : "No businesses in this view. Family-owned listings are added by families. I don't invent them. Add yours if it belongs here."));
       list.appendChild(empty);
       return;
     }
@@ -114,7 +114,7 @@
       } else if (item.website) {
         card.appendChild(el("p", "", "Website was not a usable http(s) link, so it is not clickable."));
       }
-      card.appendChild(el("p", "fine", "Posted by " + (item.author || "a family") + ". Self-submitted. Autism Mafia does not certify employers or ownership."));
+      card.appendChild(el("p", "fine", "Posted by " + (item.author || "a family") + ". Self-submitted. I don't certify employers or ownership."));
       if (item.source !== "shared") {
         var remove = el("button", "secondary", "Remove from this device");
         remove.type = "button";

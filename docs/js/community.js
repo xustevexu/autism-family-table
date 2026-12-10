@@ -76,7 +76,7 @@
     var article = el("article", "post");
     article.id = "post-" + post.id;
     var meta = el("p", "meta");
-    var badgeText = post.kind === "orientation" ? "From the site" : post.kind === "shared" ? "Family table" : "Only on this device";
+    var badgeText = post.kind === "orientation" ? "From Stephen" : post.kind === "shared" ? "Family table" : "Only on this device";
     meta.appendChild(el("span", post.kind === "local" ? "badge" : "badge badge-shared", badgeText));
     meta.appendChild(document.createTextNode(" " + post.author + " · " + formatDate(post.createdAt) + " · " + label(post.category)));
     article.appendChild(meta);
