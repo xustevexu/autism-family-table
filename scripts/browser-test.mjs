@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import puppeteer from "/tmp/am-tools/node_modules/puppeteer-core/lib/esm/puppeteer/puppeteer-core.js";
 
-const base = process.env.BASE || "http://127.0.0.1:8765/autism-mafia/";
+const base = process.env.BASE || "http://127.0.0.1:8765/autism-family-table/";
 // SHARED=1 when the build was made with a shared board address and key.
 const shared = process.env.SHARED === "1";
 const settle = () => new Promise((resolve) => setTimeout(resolve, shared ? 3200 : 0));

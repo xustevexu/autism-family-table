@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://xustevexu.github.io/autism-mafia/sitemap.xml
+Sitemap: https://xustevexu.github.io/autism-family-table/sitemap.xml

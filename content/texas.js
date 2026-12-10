@@ -151,6 +151,6 @@ export const texasLinks = [
     group: "Benefits",
     label: "Your Texas Benefits",
     href: "https://www.yourtexasbenefits.com/",
-    note: "Medicaid and other benefit applications. Do not type a Social Security number into Autism Mafia. Use the official site.",
+    note: "Medicaid and other benefit applications. Do not type a Social Security number into The Autism Family Table. Use the official site.",
   },
 ];

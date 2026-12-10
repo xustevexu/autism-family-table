@@ -130,7 +130,7 @@
       if (mailto) {
         if (emailTo) {
           var subject = document.getElementById("contact-topic").value;
-          mailto.href = "mailto:" + encodeURIComponent(emailTo) + "?subject=" + encodeURIComponent("Autism Mafia: " + subject) + "&body=" + encodeURIComponent(text);
+          mailto.href = "mailto:" + encodeURIComponent(emailTo) + "?subject=" + encodeURIComponent("The Autism Family Table: " + subject) + "&body=" + encodeURIComponent(text);
           mailto.classList.remove("hidden");
         } else {
           mailto.classList.add("hidden");

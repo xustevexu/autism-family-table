@@ -1,4 +1,4 @@
-# Autism Mafia
+# The Autism Family Table
 
 A free, static website for families living with autism. Stephen Babcock, a Texas dad, asked for a place where families help their own: a community table, a job board, a directory of businesses owned by autism families, a guide for every state, and a plain path for people who just got the news. The site is dedicated to his son Luke. Luke's private life stays off the site.
 
@@ -47,7 +47,7 @@ content/             States, articles, glossary, checklists, Texas links, seed p
 src/css, src/js      Styles and browser scripts. Copied into docs/ on build.
 src/assets           Logo, seal, favicon, self-hosted fonts, social image.
 docs/                The site GitHub Pages should publish. Safe to regenerate.
-scripts/preview.sh   Local server at the /autism-mafia/ prefix.
+scripts/preview.sh   Local server at the /autism-family-table/ prefix.
 scripts/check-links.mjs
 supabase/schema.sql  Tables, checks, and row level security for the shared board.
 ```
@@ -63,9 +63,9 @@ node build.mjs
 bash scripts/preview.sh
 ```
 
-Open `http://127.0.0.1:8765/autism-mafia/`.
+Open `http://127.0.0.1:8765/autism-family-table/`.
 
-Built links start with `/autism-mafia/` because `siteUrl` in `site.config.json` is `https://xustevexu.github.io/autism-mafia`. The preview script serves the `docs` folder at that prefix. If you change `siteUrl`, rebuild, and preview from a matching prefix (or from `/` if the URL has no path).
+Built links start with `/autism-family-table/` because `siteUrl` in `site.config.json` is `https://xustevexu.github.io/autism-family-table`. The preview script serves the `docs` folder at that prefix. If you change `siteUrl`, rebuild, and preview from a matching prefix (or from `/` if the URL has no path).
 
 ## How the community, jobs, and businesses work
 
@@ -144,7 +144,7 @@ In shared mode the contact form saves the message to `contact_messages`, where o
 2. Push this project, including the `docs` folder.
 3. In the repository, open Settings, then Pages. Set the source to the branch you pushed, folder **`/docs`**.
 4. Set `siteUrl` in `site.config.json` to the Pages address GitHub shows you, then run `node build.mjs` again and push `docs`. Canonical links, the sitemap, and Open Graph URLs are built from `siteUrl`.
-   - A project site looks like `https://YOUR_NAME.github.io/autism-mafia`.
+   - A project site looks like `https://YOUR_NAME.github.io/autism-family-table`.
    - A user site (`YOUR_NAME.github.io`, publishing from a repo named `YOUR_NAME.github.io`) looks like `https://YOUR_NAME.github.io` with no path. Use that exact origin as `siteUrl`.
 5. Visit a state page, the community page, and a checklist. Confirm the CSS loads. If you see unstyled HTML, `siteUrl` does not match the folder Pages is using.
 

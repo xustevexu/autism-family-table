@@ -1,4 +1,4 @@
--- Autism Mafia shared board schema for Supabase.
+-- The Autism Family Table shared board schema for Supabase.
 -- Run once in the Supabase SQL editor (or with `supabase db query -f`).
 -- Visitors use only the publishable (anon) key from the browser.
 -- They can read visible posts, replies, jobs, and business listings, and add new ones.

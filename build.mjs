@@ -178,7 +178,7 @@ function faqLd(items) {
 }
 
 function layout({ pagePath, title, description, main, crumbs, scripts = [], graph = [], ogType = "website", bodyAttrs = "", robots = "index,follow", canonicalUrl }) {
-  const fullTitle = title.includes("Autism Mafia") ? title : `${title} | Autism Mafia`;
+  const fullTitle = title.includes("Autism Family Table") ? title : `${title} | The Autism Family Table`;
   const canon = canonicalUrl || canonical(pagePath);
   const nav = NAV.map(([key, label]) => {
     const current = currentNav(pagePath, key);
@@ -203,7 +203,7 @@ function layout({ pagePath, title, description, main, crumbs, scripts = [], grap
 <link rel="canonical" href="${esc(canon)}">
 <meta name="robots" content="${esc(robots)}">
 <meta name="theme-color" content="#4E1520">
-<meta property="og:site_name" content="Autism Mafia">
+<meta property="og:site_name" content="The Autism Family Table">
 <meta property="og:type" content="${esc(ogType)}">
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(description)}">
@@ -215,7 +215,7 @@ function layout({ pagePath, title, description, main, crumbs, scripts = [], grap
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${esc(siteUrl + "/assets/og.png")}">
 <meta name="google-site-verification" content="ZUcVCPpRNdnIAe-2pWMegKh3qIZPLm4o3NBYJUGFMu4">
-<link rel="icon" href="${esc(asset("assets/favicon.svg"))}" type="image/svg+xml">
+<link rel="icon" href="${esc(asset("assets/favicon.svg") + "?v=4")}" type="image/svg+xml">
 <link rel="stylesheet" href="${esc(asset("css/styles.css"))}">
 <noscript><style>@media (max-width:860px){.nav-toggle{display:none}.site-nav{display:block}}</style></noscript>
 <script type="application/ld+json">${jsonLd(ld)}</script>
@@ -225,8 +225,8 @@ function layout({ pagePath, title, description, main, crumbs, scripts = [], grap
 <div class="crisis-bar"><p>If you or someone with you is in crisis, call or text <a href="https://988lifeline.org/">988</a>. If danger is immediate, call 911. I can't send help.</p></div>
 <header class="site-header">
 <a class="brand" href="${esc(pageHref(""))}">
-<img src="${esc(asset("assets/mark.svg"))}" width="48" height="48" alt="">
-<span><span class="brand-name">Autism Mafia</span><span class="brand-tag">We help our own.</span></span>
+<img src="${esc(asset("assets/mark.svg") + "?v=4")}" width="48" height="48" alt="">
+<span><span class="brand-name">The Autism Family Table</span><span class="brand-tag">We help our own.</span></span>
 </a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
 <nav id="site-nav" class="site-nav" aria-label="Primary"><ul>${nav}</ul></nav>
@@ -268,8 +268,8 @@ ${main}
 </ul></section>
 </div>
 <div class="wrap legal">
-<p>Autism Mafia was made by Stephen, a dad, not a doctor or a lawyer. It's general information and neighbor-to-neighbor support, not medical, legal, educational, or financial advice. Please talk to a doctor, a lawyer, and your child's school or IEP team about your own situation. Posts by other people aren't checked or endorsed. <a href="${esc(pageHref(WHO_I_AM))}">Who I am and who I'm not</a></p>
-<p>© 2026 Autism Mafia. Built for families like Stephen Babcock's.</p>
+<p>The Autism Family Table was made by Stephen, a dad, not a doctor or a lawyer. It's general information and neighbor-to-neighbor support, not medical, legal, educational, or financial advice. Please talk to a doctor, a lawyer, and your child's school or IEP team about your own situation. Posts by other people aren't checked or endorsed. <a href="${esc(pageHref(WHO_I_AM))}">Who I am and who I'm not</a></p>
+<p>© 2026 The Autism Family Table. Built for families like Stephen Babcock's.</p>
 </div>
 </footer>
 ${scriptTags}
@@ -314,7 +314,7 @@ function emit(pagePath, opts) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
   searchPages.push({
-    title: opts.title.includes("Autism Mafia") ? opts.title : `${opts.title} | Autism Mafia`,
+    title: opts.title.includes("Autism Family Table") ? opts.title : `${opts.title} | The Autism Family Table`,
     description: opts.description,
     href: pageHref(pagePath),
     text: opts.main.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 4000),
@@ -326,7 +326,7 @@ function homeGraph() {
     {
       "@type": "Organization",
       "@id": siteUrl + "/#organization",
-      name: "Autism Mafia",
+      name: "The Autism Family Table",
       url: siteUrl + "/",
       slogan: "We help our own.",
       description: "A free family table for autism families: community, jobs, family businesses, state guides, and practical tools.",
@@ -336,7 +336,7 @@ function homeGraph() {
     {
       "@type": "WebSite",
       "@id": siteUrl + "/#website",
-      name: "Autism Mafia",
+      name: "The Autism Family Table",
       url: siteUrl + "/",
       publisher: { "@id": siteUrl + "/#organization" },
       potentialAction: {
@@ -365,10 +365,10 @@ function homePage() {
 <div>
 <p class="kicker">The family table</p>
 <h1>Welcome to the table. Here for each other.</h1>
-<p class="lede">Autism Mafia is the table I wanted for parents, autistic people, siblings, and the friends who stay. Jobs, family businesses, a guide for every state, and a place to talk. Here for each other, out in the open.</p>
+<p class="lede">The Autism Family Table is the table I wanted for parents, autistic people, siblings, and the friends who stay. Jobs, family businesses, a guide for every state, and a place to talk. Here for each other, out in the open.</p>
 <div class="hero-actions"><a class="button" href="${esc(pageHref("community"))}">Pull up a chair</a><a class="button button-ghost" href="${esc(pageHref("newcomer"))}">I'm new here</a></div>
 </div>
-<div class="hero-seal"><img src="${esc(asset("assets/seal.svg") + "?v=3")}" width="280" height="280" alt="Autism Mafia seal. The mark says we help our own."></div>
+<div class="hero-seal"><img src="${esc(asset("assets/seal.svg") + "?v=4")}" width="280" height="280" alt="The Autism Family Table seal. The mark says we help our own."></div>
 </div>
 <div class="wrap">
 <aside class="note quick-word"><p class="kicker">A quick word from Stephen</p><p>I'm Stephen, a dad, not a doctor or a lawyer. I built this free site for families like mine. Nothing here is medical, legal, or professional advice, so please see a doctor, a lawyer, and your child's school or IEP team about your own situation. <a href="${esc(pageHref(WHO_I_AM))}">Read who I am and who I'm not</a></p></aside>
@@ -389,7 +389,7 @@ function homePage() {
 <aside class="dedication"><p class="kicker">For Luke</p><h2>A dad built this for families like his</h2><p>I'm Stephen, a Texas dad. My son Luke is profoundly autistic and non-verbal. I dedicated this site to Luke. His private life stays private. The welcome is for every family that knows this road.</p><p><a href="${esc(pageHref("about"))}">Read the story of the name</a></p></aside>
 </div>`;
   emit("", {
-    title: "Autism Mafia | Support for autism families",
+    title: "The Autism Family Table | Support for autism families",
     description: "A free family table for autism families: community, job openings, family-owned businesses, guides for all 50 states and DC, and practical tools. Dedicated to Luke.",
     main,
     graph: homeGraph(),
@@ -399,21 +399,21 @@ function homePage() {
 function whoIAmPage() {
   const main = `<div class="wrap page-intro prose"><p class="kicker">Please read</p><h1>Please read: who I am and who I'm not</h1>
 <p>Hi, I'm Stephen. I'm a dad, not a doctor and not a lawyer.</p>
-<p>My son Luke is profoundly autistic and non-verbal. When autism became part of our lives, I felt how lonely and confusing the first weeks can be. I built Autism Mafia because I wanted families like mine to have a place to find practical help and each other. I'm just a guy who found himself in this situation and is trying to be helpful.</p>
+<p>My son Luke is profoundly autistic and non-verbal. When autism became part of our lives, I felt how lonely and confusing the first weeks can be. I built The Autism Family Table because I wanted families like mine to have a place to find practical help and each other. I'm just a guy who found himself in this situation and is trying to be helpful.</p>
 <p>I'm not a doctor, a nurse, a therapist, a lawyer, a benefits specialist, a teacher, or any other kind of professional. Nothing on this site is medical, legal, educational, financial, or benefits advice. It's general information and neighbor-to-neighbor support from one family. Some of it may be wrong or out of date.</p>
 <p>Please talk to a doctor about anything medical. Please talk to a lawyer about anything legal. For school, please talk to your child's school and IEP team. For benefits and money, please talk to a qualified benefits planner or attorney. Your state's parent center and protection and advocacy agency can also help, and they're free to families. Please check with the right professional before you make any decision based on something you read here. Using this site doesn't create a doctor-patient, attorney-client, or any other professional relationship between us.</p>
 <p>You use this site at your own risk.</p>
 <p>Posts on the Family Table, the job board, and the business directory are written by other people. I don't write them, check them, or endorse them, and they're not my advice.</p>
 <aside class="note"><p>If you or someone with you is in crisis, call or text <a href="https://988lifeline.org/" rel="noopener noreferrer">988</a>. If danger is immediate, call 911. I can't send help.</p></aside>
-<h2>Why "Autism Mafia"?</h2>
-<p>I chose the name for one reason: family. Families look after their own, and nobody new gets left standing outside. That's all it means here.</p>
+<h2>Why "The Autism Family Table"?</h2>
+<p>I picture a family table where everyone has a seat and nobody new gets left out. That's the three people at the table in the logo. Whether you're autistic, you love someone who is, or you work alongside families every day, pull up a chair.</p>
 <p>Thank you for being here. You're not alone in this.</p>
 <p class="signature">Stephen</p>
 <p><a href="${esc(pageHref("about"))}">More about me and why I built this</a></p>
 </div>`;
   emit(WHO_I_AM, {
     title: "Please read: who I am and who I'm not",
-    description: "A personal note from Stephen, a dad who built Autism Mafia. He is not a doctor or a lawyer. Please see a doctor, a lawyer, and your child's school or IEP team about your own situation.",
+    description: "A personal note from Stephen, a dad who built The Autism Family Table. He is not a doctor or a lawyer. Please see a doctor, a lawyer, and your child's school or IEP team about your own situation.",
     crumbs: [{ name: "Home", path: "" }, { name: "Who I am and who I'm not", path: WHO_I_AM }],
     main,
   });
@@ -421,10 +421,10 @@ function whoIAmPage() {
 
 function aboutPage() {
   const main = `<div class="wrap page-intro prose"><p class="kicker">About</p><h1>We help our own</h1>
-<p>I'm Stephen, a Texas dad. I started Autism Mafia because I wanted a place where families with autistic children could get support from other people in the same life. If there was a job, the family would pass it along. If a family owned a business, the rest of us could show up for it. There would be a guide for each state, and a plain explanation for the people who just got the news.</p>
+<p>I'm Stephen, a Texas dad. I started The Autism Family Table because I wanted a place where families with autistic children could get support from other people in the same life. If there was a job, the family would pass it along. If a family owned a business, the rest of us could show up for it. There would be a guide for each state, and a plain explanation for the people who just got the news.</p>
 <p>This website is that place. It's free to use. I don't sell a program, a cure, or a membership.</p>
-<h2>Why "Autism Mafia"?</h2>
-<p>I chose the name for one reason: family. Families look after their own, and nobody new gets left standing outside. That's all it means here. Help moves sideways, from one house to another, and nobody checks your paperwork at the door. If autism is part of your life, you are in. Whether you are autistic yourself, or you love someone who is, or you work alongside families every day, there is a seat for you. Same table.</p>
+<h2>Why "The Autism Family Table"?</h2>
+<p>I picture a family table where everyone has a seat and nobody new gets left out. That's the three people at the table in the logo. Help moves sideways, from one house to another, and nobody checks your paperwork at the door. If autism is part of your life, you belong here. Whether you're autistic yourself, you love someone who is, or you work alongside families every day, pull up a chair.</p>
 <h2>How we look after each other</h2>
 <ol>
 <li>We show up with something useful: a phone number, a ride, a shift, a straight answer.</li>
@@ -440,8 +440,8 @@ function aboutPage() {
 <aside class="note"><p>Hi, I'm Stephen. I'm a dad, not a doctor and not a lawyer. I'm not a hospital, a school, a law firm, a benefits agency, or a crisis line. Please read <a href="${esc(pageHref(WHO_I_AM))}">who I am and who I'm not</a>. If you need help tonight, the <a href="${esc(pageHref("crisis"))}">crisis page</a> has the numbers to call.</p></aside>
 </div>`;
   emit("about", {
-    title: "About Autism Mafia",
-    description: "Autism Mafia was started by Texas dad Stephen Babcock and is dedicated to his son Luke. The name means family: we help our own.",
+    title: "About The Autism Family Table",
+    description: "The Autism Family Table was started by Texas dad Stephen Babcock and is dedicated to his son Luke. The name means family: we help our own.",
     crumbs: [{ name: "Home", path: "" }, { name: "About", path: "about" }],
     main,
   });
@@ -476,7 +476,7 @@ ${SHARED
 </div>`;
   emit("community/guidelines", {
     title: "Community guidelines",
-    description: "House rules for the Autism Mafia community: protect children's privacy, skip cure pitches and money asks, and use 988 in a crisis.",
+    description: "House rules for the The Autism Family Table community: protect children's privacy, skip cure pitches and money asks, and use 988 in a crisis.",
     crumbs: [{ name: "Home", path: "" }, { name: "Community", path: "community" }, { name: "Guidelines", path: "community/guidelines" }],
     main,
   });
@@ -532,8 +532,8 @@ ${trap("post-website-confirm")}
   emit("community", {
     title: "Community",
     description: SHARED
-      ? "The Autism Mafia community table. Ask for a script, a ride, or a job lead, and read what other families share. No account needed. Children's privacy comes first."
-      : "The Autism Mafia community table. Read the welcome notes, and write posts and replies of your own. Children's privacy comes first.",
+      ? "The The Autism Family Table community table. Ask for a script, a ride, or a job lead, and read what other families share. No account needed. Children's privacy comes first."
+      : "The The Autism Family Table community table. Read the welcome notes, and write posts and replies of your own. Children's privacy comes first.",
     crumbs: [{ name: "Home", path: "" }, { name: "Community", path: "community" }],
     scripts: ["js/backend.js", "js/community.js"],
     bodyAttrs: `data-community="${esc(asset("data/community.json"))}"`,
@@ -796,7 +796,7 @@ function articlePage(article) {
   const minutes = Math.max(3, Math.round(words / 220));
   const faq = article.faq || [];
   const main = `<div class="wrap page-intro prose"><p class="kicker">${esc(article.kicker)}</p><h1>${esc(article.title)}</h1>
-<p class="meta">${esc(article.date)} · ${minutes} minute read · Autism Mafia</p>
+<p class="meta">${esc(article.date)} · ${minutes} minute read · The Autism Family Table</p>
 ${stephenNote()}
 ${blocks(article.sections)}
 ${faq.length ? `<h2>Questions</h2><div class="faq">${faq.map((item) => `<article><h3>${esc(item.q)}</h3><p>${inline(item.a)}</p></article>`).join("")}</div>` : ""}
@@ -814,8 +814,8 @@ ${faq.length ? `<h2>Questions</h2><div class="faq">${faq.map((item) => `<article
         description: article.description,
         datePublished: article.date,
         dateModified: article.date,
-        author: { "@type": "Organization", name: "Autism Mafia", url: siteUrl + "/" },
-        publisher: { "@type": "Organization", name: "Autism Mafia", url: siteUrl + "/" },
+        author: { "@type": "Organization", name: "The Autism Family Table", url: siteUrl + "/" },
+        publisher: { "@type": "Organization", name: "The Autism Family Table", url: siteUrl + "/" },
         mainEntityOfPage: canonical("library/" + article.slug),
       },
       faq.length ? faqLd(faq) : null,
@@ -922,7 +922,7 @@ ${stephenNote()}
 <h2>Show this page first</h2>
 <p>This person may not answer in speech. Talk to them anyway. Ask the familiar adult before you touch, if that adult is present and it is safe.</p>
 <dl class="card-grid-inner">${outs}</dl>
-<p class="fine">Printed from Autism Mafia. Not a medical record. Not uploaded.</p>
+<p class="fine">Printed from The Autism Family Table. Not a medical record. Not uploaded.</p>
 </article>
 </div>
 </div>`;
@@ -1035,7 +1035,7 @@ function financesPage() {
     { type: "p", text: "A special needs trust, sometimes called a supplemental needs trust, is a legal tool some families use so that money set aside for a disabled person does not automatically end SSI or Medicaid. There is more than one kind. The details decide whether it helps or hurts. Read SSA's [spotlight on trusts](https://www.ssa.gov/ssi/spotlights/spot-trusts.htm) so you can ask better questions, then hire a lawyer who drafts these for a living. The [Special Needs Alliance](https://www.specialneedsalliance.org/) is a nonprofit of lawyers in that field. Naming it is not a recommendation of any one member." },
     { type: "p", text: "In Texas, The Arc of Texas offers a master pooled trust and describes it on [its site](https://www.thearcoftexas.org/). A pooled trust is still a financial and legal product. Read the documents with an advisor. Do not treat this paragraph as an endorsement." },
     { type: "h2", text: "SSI and the rest" },
-    { type: "p", text: "SSI is a Social Security program with income and resource rules that change. Start at [SSA's SSI page](https://www.ssa.gov/ssi/) and use the year's numbers from there. Childhood and adult standards are not identical. Medicaid often follows disability decisions, and it also has its own state rules. Your state briefing has the waiver door. Do not type a Social Security number into Autism Mafia. Use the official site." },
+    { type: "p", text: "SSI is a Social Security program with income and resource rules that change. Start at [SSA's SSI page](https://www.ssa.gov/ssi/) and use the year's numbers from there. Childhood and adult standards are not identical. Medicaid often follows disability decisions, and it also has its own state rules. Your state briefing has the waiver door. Do not type a Social Security number into The Autism Family Table. Use the official site." },
     { type: "h2", text: "A sane order of operations" },
     { type: "ol", items: ["Read the official page for the tool you are considering.", "Write your questions down, including what happens to SSI and Medicaid.", "Ask a lawyer, a certified benefits planner, or the protection and advocacy agency which questions they can answer.", "Keep the confirmation. Skip anyone who rushes you to pay tonight."] },
   ]);
@@ -1044,13 +1044,13 @@ function financesPage() {
 function crisisPage() {
   const faq = [
     { q: "What number do I call in a mental health crisis in the United States?", a: "Call or text 988 to reach the 988 Suicide and Crisis Lifeline. If someone is in immediate danger, call 911." },
-    { q: "Can Stephen or Autism Mafia respond to an emergency?", a: "No. I don't monitor this site as a crisis service. Posts are not a way to get an ambulance." },
+    { q: "Can Stephen or The Autism Family Table respond to an emergency?", a: "No. I don't monitor this site as a crisis service. Posts are not a way to get an ambulance." },
   ];
   simplePage("crisis", {
     kicker: "Care",
     h1: "If tonight is an emergency",
     title: "Crisis resources",
-    description: "Call or text 988 for the Suicide and Crisis Lifeline. Call 911 if danger is immediate. Autism Mafia is not a crisis service.",
+    description: "Call or text 988 for the Suicide and Crisis Lifeline. Call 911 if danger is immediate. The Autism Family Table is not a crisis service.",
     crumbs: [{ name: "Home", path: "" }, { name: "Crisis", path: "crisis" }],
     faq,
   }, [
@@ -1138,7 +1138,7 @@ ${SHARED ? `<h2>What other people can see</h2>
 </div>`;
   emit("privacy", {
     title: "Privacy",
-    description: "Autism Mafia stores posts and checklists in your browser, does not collect passwords or government IDs, and does not run trackers.",
+    description: "The Autism Family Table stores posts and checklists in your browser, does not collect passwords or government IDs, and does not run trackers.",
     crumbs: [{ name: "Home", path: "" }, { name: "Privacy", path: "privacy" }],
     main,
   });
@@ -1157,7 +1157,7 @@ function searchPage() {
 </div>`;
   emit("search", {
     title: "Search",
-    description: "Search Autism Mafia articles, state guides, glossary terms, and family tools.",
+    description: "Search The Autism Family Table articles, state guides, glossary terms, and family tools.",
     crumbs: [{ name: "Home", path: "" }, { name: "Search", path: "search" }],
     scripts: ["js/search.js"],
     bodyAttrs: `data-index="${esc(asset("data/search-index.json"))}"`,
@@ -1168,8 +1168,8 @@ function searchPage() {
 function write404() {
   const html = layout({
     pagePath: "404",
-    title: "Page not found | Autism Mafia",
-    description: "That page is not on Autism Mafia. Try the state guides, the library, or the home page.",
+    title: "Page not found | The Autism Family Table",
+    description: "That page is not on The Autism Family Table. Try the state guides, the library, or the home page.",
     crumbs: [],
     graph: [],
     robots: "noindex",
